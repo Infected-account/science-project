@@ -5,26 +5,37 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #101014;
     color: white;
     font-family: 'Nunito', sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
 #presentation {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
 }
 
 .slide {
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100svh;
+    position: relative;
+}
+
+/* OPENING */
+
+#opening {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 20px;
+    text-align: center;
 }
 
 h1 {
@@ -33,6 +44,10 @@ h1 {
     font-size: clamp(2.5rem, 7vw, 5rem);
     letter-spacing: 1px;
 }
+
+#opening p {
+    color: #aaa;
+    font-size: 1.2rem;
 }
 
 button {
@@ -48,4 +63,155 @@ button {
 button:hover {
     background: white;
     color: black;
+}
+
+/* KITCHEN */
+
+#kitchen {
+    background: #171719;
+    overflow: hidden;
+}
+
+.kitchen-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* COUNTER */
+
+.kitchen-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 22%;
+    background: #57402e;
+    border-top: 8px solid #856347;
+}
+
+/* FRYING PAN */
+
+.pan {
+    position: absolute;
+    width: 260px;
+    height: 70px;
+    bottom: 23%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.pan-surface {
+    position: absolute;
+    width: 220px;
+    height: 55px;
+    left: 0;
+    bottom: 0;
+    background: #34343b;
+    border: 7px solid #777780;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.pan-handle {
+    position: absolute;
+    width: 130px;
+    height: 17px;
+    background: #777780;
+    border-radius: 15px;
+    right: -110px;
+    bottom: 20px;
+}
+
+/* PANCAKE */
+
+.pancake {
+    position: absolute;
+    width: 120px;
+    height: 35px;
+    bottom: calc(23% + 28px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e6a94e;
+    border: 5px solid #bc7934;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.pancake.flip {
+    animation: pancakeFlip 1.6s ease-in-out forwards;
+}
+
+.pan.flip {
+    animation: panFlip 1.6s ease-in-out forwards;
+}
+
+@keyframes pancakeFlip {
+    0% {
+        transform: translateX(-50%) translateY(0) rotate(0deg);
+    }
+
+    45% {
+        transform: translateX(-50%) translateY(-230px) rotate(360deg);
+    }
+
+    75% {
+        transform: translateX(-50%) translateY(-180px) rotate(600deg);
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(0) rotate(720deg);
+    }
+}
+
+@keyframes panFlip {
+    0%, 100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    35% {
+        transform: translateX(-50%) rotate(-18deg);
+    }
+
+    65% {
+        transform: translateX(-50%) rotate(12deg);
+    }
+}
+
+/* INTRODUCTION */
+
+.intro-panel {
+    position: absolute;
+    z-index: 5;
+    top: 12%;
+    width: min(800px, 85%);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.intro-panel.reveal {
+    animation: introReveal 1s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.intro-panel h1 {
+    margin-bottom: 20px;
+}
+
+.intro-panel p {
+    font-size: 1.3rem;
+    color: #ccc;
+    line-height: 1.7;
+}
+
+@keyframes introReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
