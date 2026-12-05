@@ -53,13 +53,85 @@
                 the cell functioning.
             </p>
 
-            <div class="cell-display">
+           
+<div class="cell-display">
 
-                <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Animal_cell_structure_en.svg/1024px-Animal_cell_structure_en.svg.png"
-                    alt="Diagram of a eukaryotic animal cell"
-                    id="cellImage"
-                >
+    <div class="cell-model">
+
+        <div class="cell-wall organelle" data-name="Cell Wall"></div>
+        <div class="cell-membrane organelle" data-name="Cell Membrane"></div>
+        <div class="cytoplasm organelle" data-name="Cytoplasm"></div>
+
+        <!-- LARGE CENTRAL VACUOLE -->
+        <button class="organelle vacuole" data-name="Large Central Vacuole" aria-label="Large central vacuole">
+            <span class="vacuole-shine"></span>
+            <span class="vacuole-text">CENTRAL<br>VACUOLE</span>
+        </button>
+
+        <!-- NUCLEUS AND NUCLEOLUS -->
+        <button class="organelle nucleus" data-name="Nucleus" aria-label="Nucleus">
+            <span class="nucleolus organelle" data-name="Nucleolus"></span>
+        </button>
+
+        <!-- ROUGH ER -->
+        <button class="organelle rough-er" data-name="Rough ER" aria-label="Rough endoplasmic reticulum">
+            <span></span><span></span><span></span>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </button>
+
+        <!-- SMOOTH ER -->
+        <button class="organelle smooth-er" data-name="Smooth ER" aria-label="Smooth endoplasmic reticulum">
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- GOLGI APPARATUS -->
+        <button class="organelle golgi" data-name="Golgi Apparatus" aria-label="Golgi apparatus">
+            <span></span><span></span><span></span><span></span>
+            <i></i><i></i>
+        </button>
+
+        <!-- MITOCHONDRIA -->
+        <button class="organelle mitochondrion mito-one" data-name="Mitochondria" aria-label="Mitochondrion">
+            <span></span>
+        </button>
+        <button class="organelle mitochondrion mito-two" data-name="Mitochondria" aria-label="Mitochondrion">
+            <span></span>
+        </button>
+
+        <!-- CHLOROPLASTS -->
+        <button class="organelle chloroplast chloroplast-one" data-name="Chloroplasts" aria-label="Chloroplast">
+            <span></span><span></span><span></span>
+        </button>
+        <button class="organelle chloroplast chloroplast-two" data-name="Chloroplasts" aria-label="Chloroplast">
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- LYSOSOMES -->
+        <button class="organelle lysosome lysosome-one" data-name="Lysosomes" aria-label="Lysosome"></button>
+        <button class="organelle lysosome lysosome-two" data-name="Lysosomes" aria-label="Lysosome"></button>
+
+        <!-- VESICLES -->
+        <button class="organelle vesicle vesicle-one" data-name="Vesicles" aria-label="Vesicle"></button>
+        <button class="organelle vesicle vesicle-two" data-name="Vesicles" aria-label="Vesicle"></button>
+        <button class="organelle vesicle vesicle-three" data-name="Vesicles" aria-label="Vesicle"></button>
+
+        <!-- RIBOSOMES -->
+        <button class="organelle ribosomes ribosomes-one" data-name="Ribosomes" aria-label="Ribosomes"></button>
+        <button class="organelle ribosomes ribosomes-two" data-name="Ribosomes" aria-label="Ribosomes"></button>
+        <button class="organelle ribosomes ribosomes-three" data-name="Ribosomes" aria-label="Ribosomes"></button>
+
+    </div>
+
+    <div class="organelle-info" id="organelleInfo">
+        <p class="info-eyebrow">CELL DATABASE</p>
+        <h2 id="organelleName">Explore the cell</h2>
+        <p id="organelleDescription">
+            Click any structure inside the cell to discover what it does!
+        </p>
+    </div>
+
+</div>
+
 
                 <div class="cell-labels">
                     <div class="cell-label" style="--delay: 0.2s">
