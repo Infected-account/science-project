@@ -109,3 +109,137 @@ button {
     pointer-events: none;
     display: none;
 }
+
+
+/* ==========================
+   SLIDE 2: CELL INTRODUCTION
+========================== */
+
+#cellSlide {
+    min-height: 100vh;
+    padding: 70px 7%;
+    background: #101b29;
+    color: white;
+    display: none;
+    opacity: 0;
+    box-sizing: border-box;
+}
+
+#cellSlide.visible {
+    display: block;
+    animation: slideAppear 1s ease forwards;
+}
+
+.slide-content {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+#cellSlide .eyebrow {
+    color: #8bd8c7;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+#cellSlide h1 {
+    font-family: 'Titan One', cursive;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    margin: 15px 0;
+}
+
+#cellSlide .description {
+    max-width: 750px;
+    margin: 20px auto 40px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #d4e0ed;
+}
+
+.cell-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+#cellImage {
+    width: min(100%, 570px);
+    filter: drop-shadow(0 15px 35px #0008);
+    animation: cellFloat 4s ease-in-out infinite;
+}
+
+.cell-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.cell-label {
+    background: #24364b;
+    border: 1px solid #46647b;
+    padding: 16px 22px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    opacity: 0;
+    animation: labelAppear 0.7s ease forwards;
+    animation-delay: var(--delay);
+}
+
+.cell-label span {
+    color: #8bd8c7;
+    margin-right: 12px;
+}
+
+.kitchen-note {
+    margin: 55px auto 0;
+    max-width: 700px;
+    padding: 25px;
+    background: #203d3b;
+    border-radius: 20px;
+    border: 1px solid #5a9d8c;
+}
+
+.kitchen-note h2 {
+    font-family: 'Titan One', cursive;
+    color: #a6f0d6;
+}
+
+.kitchen-note p {
+    color: #e0fff4;
+    line-height: 1.7;
+}
+
+@keyframes slideAppear {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes labelAppear {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes cellFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
