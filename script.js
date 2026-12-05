@@ -297,3 +297,22 @@ startButton.addEventListener("click", () => {
 
     requestAnimationFrame(animate);
 });
+
+
+// ==========================
+// SLIDE 2 TRANSITION
+// ==========================
+
+const exploreButton = document.getElementById("exploreButton");
+const cellSlide = document.getElementById("cellSlide");
+
+exploreButton.addEventListener("click", () => {
+    document.getElementById("introPanel").style.display = "none";
+
+    cellSlide.classList.add("visible");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
