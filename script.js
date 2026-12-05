@@ -322,3 +322,107 @@ exploreButton.addEventListener("click", () => {
         behavior: "smooth"
     });
 });
+
+
+// ==============================
+// INTERACTIVE ORGANELLE EXHIBIT
+// ==============================
+
+const cellDiagram = document.getElementById("cellDiagram");
+const organelleName = document.getElementById("organelleName");
+const organelleDescription = document.getElementById("organelleDescription");
+
+const organelleData = {
+    cellWall: {
+        name: "Cell Wall",
+        description: "A rigid outer layer that supports and protects plant cells. In our kitchen analogy, it is the sturdy building surrounding the kitchen."
+    },
+
+    membrane: {
+        name: "Cell Membrane",
+        description: "Controls what enters and leaves the cell. Think of it as the kitchen's security checkpoint."
+    },
+
+    cytoplasm: {
+        name: "Cytoplasm",
+        description: "The jelly-like material filling the cell, where many important chemical reactions happen. It is the workspace inside the kitchen."
+    },
+
+    nucleus: {
+        name: "Nucleus",
+        description: "Contains most of the cell's DNA and directs many cell activities. It is like the kitchen's management office."
+    },
+
+    nucleolus: {
+        name: "Nucleolus",
+        description: "A region inside the nucleus where ribosome components are made. It is like a station that prepares important kitchen equipment."
+    },
+
+    ribosomes: {
+        name: "Ribosomes",
+        description: "Build proteins by joining amino acids together. They are the kitchen's cooks, assembling the cell's products."
+    },
+
+    roughER: {
+        name: "Rough Endoplasmic Reticulum",
+        description: "A membrane network covered in ribosomes. It helps make and process proteins, then moves them along for delivery."
+    },
+
+    smoothER: {
+        name: "Smooth Endoplasmic Reticulum",
+        description: "Makes lipids and helps with detoxification and calcium storage. Think of it as a specialized preparation station."
+    },
+
+    golgi: {
+        name: "Golgi Apparatus",
+        description: "Modifies, sorts, and packages proteins and lipids for transport. It works like the kitchen's packaging and shipping department."
+    },
+
+    mitochondria: {
+        name: "Mitochondria",
+        description: "Produce much of the usable energy that powers the cell. They're the kitchen's power supply."
+    },
+
+    vesicles: {
+        name: "Vesicles",
+        description: "Small membrane-bound sacs that transport or store materials. They're the delivery containers moving supplies around."
+    },
+
+    lysosomes: {
+        name: "Lysosomes",
+        description: "Contain enzymes that break down waste and worn-out cell parts. They're the kitchen's cleanup and recycling crew."
+    },
+
+    chloroplasts: {
+        name: "Chloroplasts",
+        description: "Capture light energy and use it in photosynthesis to help make sugars. They're the kitchen's solar-powered food production station."
+    },
+
+    vacuole: {
+        name: "Large Central Vacuole",
+        description: "Stores water and other materials. In plant cells, it helps maintain pressure that keeps the cell firm. Think of it as a huge storage tank."
+    }
+};
+
+cellDiagram.addEventListener("click", (event) => {
+    const part = event.target.closest(".organelle");
+
+    if (!part) return;
+
+    const key = part.dataset.key;
+    const info = organelleData[key];
+
+    if (!info) return;
+
+    // Remove previous highlight
+    cellDiagram.querySelectorAll(".organelle.selected")
+        .forEach(element => element.classList.remove("selected"));
+
+    // Highlight clicked structure
+    cellDiagram.querySelectorAll(`[data-key="${key}"]`)
+        .forEach(element => element.classList.add("selected"));
+
+    // Update information panel
+    organelleName.textContent = info.name;
+    organelleDescription.textContent = info.description;
+});
