@@ -54,83 +54,88 @@
             </p>
 
            
-<div class="cell-display">
 
-    <div class="cell-model">
+<div class="cell-exhibit">
 
-        <div class="cell-wall organelle" data-name="Cell Wall"></div>
-        <div class="cell-membrane organelle" data-name="Cell Membrane"></div>
-        <div class="cytoplasm organelle" data-name="Cytoplasm"></div>
+    <div class="cell-diagram" id="cellDiagram">
 
-        <!-- LARGE CENTRAL VACUOLE -->
-        <button class="organelle vacuole" data-name="Large Central Vacuole" aria-label="Large central vacuole">
-            <span class="vacuole-shine"></span>
-            <span class="vacuole-text">CENTRAL<br>VACUOLE</span>
+        <!-- Cell boundary -->
+        <button class="organelle cell-wall" data-key="cellWall" aria-label="Cell wall"></button>
+        <button class="organelle cell-membrane" data-key="membrane" aria-label="Cell membrane"></button>
+
+        <!-- Cytoplasm -->
+        <button class="organelle cytoplasm-tag" data-key="cytoplasm">CYTOPLASM</button>
+
+        <!-- Central vacuole -->
+        <button class="organelle vacuole" data-key="vacuole">
+            <span> LARGE CENTRAL<br>VACUOLE</span>
         </button>
 
-        <!-- NUCLEUS AND NUCLEOLUS -->
-        <button class="organelle nucleus" data-name="Nucleus" aria-label="Nucleus">
-            <span class="nucleolus organelle" data-name="Nucleolus"></span>
+        <!-- Nucleus -->
+        <button class="organelle nucleus" data-key="nucleus">
+            <span>NUCLEUS</span>
         </button>
 
-        <!-- ROUGH ER -->
-        <button class="organelle rough-er" data-name="Rough ER" aria-label="Rough endoplasmic reticulum">
-            <span></span><span></span><span></span>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="organelle nucleolus" data-key="nucleolus" aria-label="Nucleolus"></button>
+
+        <!-- Endoplasmic reticulum -->
+        <button class="organelle rough-er" data-key="roughER">
+            <span>ROUGH ER</span>
         </button>
 
-        <!-- SMOOTH ER -->
-        <button class="organelle smooth-er" data-name="Smooth ER" aria-label="Smooth endoplasmic reticulum">
-            <span></span><span></span><span></span>
+        <button class="organelle smooth-er" data-key="smoothER">
+            <span>SMOOTH ER</span>
         </button>
 
-        <!-- GOLGI APPARATUS -->
-        <button class="organelle golgi" data-name="Golgi Apparatus" aria-label="Golgi apparatus">
-            <span></span><span></span><span></span><span></span>
-            <i></i><i></i>
+        <!-- Golgi -->
+        <button class="organelle golgi" data-key="golgi">
+            <span>GOLGI</span>
         </button>
 
-        <!-- MITOCHONDRIA -->
-        <button class="organelle mitochondrion mito-one" data-name="Mitochondria" aria-label="Mitochondrion">
-            <span></span>
-        </button>
-        <button class="organelle mitochondrion mito-two" data-name="Mitochondria" aria-label="Mitochondrion">
-            <span></span>
+        <!-- Mitochondria -->
+        <button class="organelle mitochondrion mito-one" data-key="mitochondria">
+            <span>〰〰〰</span>
         </button>
 
-        <!-- CHLOROPLASTS -->
-        <button class="organelle chloroplast chloroplast-one" data-name="Chloroplasts" aria-label="Chloroplast">
-            <span></span><span></span><span></span>
-        </button>
-        <button class="organelle chloroplast chloroplast-two" data-name="Chloroplasts" aria-label="Chloroplast">
-            <span></span><span></span><span></span>
+        <button class="organelle mitochondrion mito-two" data-key="mitochondria">
+            <span>〰〰〰</span>
         </button>
 
-        <!-- LYSOSOMES -->
-        <button class="organelle lysosome lysosome-one" data-name="Lysosomes" aria-label="Lysosome"></button>
-        <button class="organelle lysosome lysosome-two" data-name="Lysosomes" aria-label="Lysosome"></button>
+        <!-- Chloroplasts -->
+        <button class="organelle chloroplast chloro-one" data-key="chloroplasts">
+            <span>≋ ≋ ≋</span>
+        </button>
 
-        <!-- VESICLES -->
-        <button class="organelle vesicle vesicle-one" data-name="Vesicles" aria-label="Vesicle"></button>
-        <button class="organelle vesicle vesicle-two" data-name="Vesicles" aria-label="Vesicle"></button>
-        <button class="organelle vesicle vesicle-three" data-name="Vesicles" aria-label="Vesicle"></button>
+        <button class="organelle chloroplast chloro-two" data-key="chloroplasts">
+            <span>≋ ≋ ≋</span>
+        </button>
 
-        <!-- RIBOSOMES -->
-        <button class="organelle ribosomes ribosomes-one" data-name="Ribosomes" aria-label="Ribosomes"></button>
-        <button class="organelle ribosomes ribosomes-two" data-name="Ribosomes" aria-label="Ribosomes"></button>
-        <button class="organelle ribosomes ribosomes-three" data-name="Ribosomes" aria-label="Ribosomes"></button>
+        <!-- Ribosomes -->
+        <button class="organelle ribosomes ribo-one" data-key="ribosomes" aria-label="Ribosomes"></button>
+        <button class="organelle ribosomes ribo-two" data-key="ribosomes" aria-label="Ribosomes"></button>
+        <button class="organelle ribosomes ribo-three" data-key="ribosomes" aria-label="Ribosomes"></button>
+
+        <!-- Vesicles -->
+        <button class="organelle vesicle vesicle-one" data-key="vesicles" aria-label="Vesicle"></button>
+        <button class="organelle vesicle vesicle-two" data-key="vesicles" aria-label="Vesicle"></button>
+
+        <!-- Lysosomes -->
+        <button class="organelle lysosome lysosome-one" data-key="lysosomes" aria-label="Lysosome"></button>
+        <button class="organelle lysosome lysosome-two" data-key="lysosomes" aria-label="Lysosome"></button>
 
     </div>
 
+    <!-- Information panel -->
     <div class="organelle-info" id="organelleInfo">
-        <p class="info-eyebrow">CELL DATABASE</p>
-        <h2 id="organelleName">Explore the cell</h2>
+        <p class="info-eyebrow">INTERACTIVE CELL MODEL</p>
+        <h2 id="organelleName">Explore the cell!</h2>
         <p id="organelleDescription">
-            Click any structure inside the cell to discover what it does!
+            Click any structure in the diagram to discover what it does.
         </p>
     </div>
 
 </div>
+
 
 
                 <div class="cell-labels">
