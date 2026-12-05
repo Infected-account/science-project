@@ -4,188 +4,118 @@ const ctx = canvas.getContext("2d");
 
 const opening = document.getElementById("opening");
 const startButton = document.getElementById("startButton");
-const exploreButton = document.getElementById("exploreButton");
 
-let width, height;
-let started = false;
+let W, H;
+let running = false;
 let startTime = 0;
-let slideProgress = 0;
+let lastTime = 0;
 
 let droplets = [];
+let splashSize = 0;
+let impactStarted = false;
 
 function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+
     const dpr = window.devicePixelRatio || 1;
-
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
 window.addEventListener("resize", resize);
 resize();
 
-function random(min, max) {
-    return Math.random() * (max - min) + min;
+// PANCAKE DRAWING
+function drawPancake(x, y, flip, bounce = 0) {
+    ctx.save();
+
+    ctx.translate(x, y + bounce);
+
+    // Actual coin-flip perspective
+    const squash = Math.cos(flip);
+    ctx.scale(1, Math.max(0.035, Math.abs(squash)));
+
+    // Front and back of pancake
+    const backFacing = squash < 0;
+
+    ctx.fillStyle = backFacing ? "#C77A30" : "#A85D20";
+    ctx.beginPath();
+    ctx.ellipse(0, 8, 115, 43, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = backFacing ? "#E5A64D" : "#F7C267";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 115, 43, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#B96B29";
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    if (!backFacing) {
+        // Butter
+        ctx.fillStyle = "#FFF0A3";
+        ctx.beginPath();
+        ctx.roundRect(-22, -19, 45, 25, 7);
+        ctx.fill();
+
+        // Syrup puddle
+        ctx.fillStyle = "#9C4B19";
+        ctx.beginPath();
+        ctx.ellipse(58, -7, 27, 12, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
 }
 
-// Create syrup droplets with different velocities
+// CREATE SYRUP DROPLETS
 function createDroplets() {
     droplets = [];
 
-    for (let i = 0; i < 65; i++) {
-        const angle = random(0, Math.PI * 2);
-        const speed = random(250, 950);
+    for (let i = 0; i < 75; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 200 + Math.random() * 750;
 
         droplets.push({
-            x: width / 2,
-            y: height / 2,
+            x: W / 2,
+            y: H / 2,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            radius: random(5, 17),
-            gravity: random(700, 1100),
-            life: random(1.2, 2.2)
+            radius: 4 + Math.random() * 13,
+            life: 2 + Math.random(),
         });
     }
 }
 
-// Draw the pancake as a cartoon 3D object
-function drawPancake(x, y, angle, scaleX) {
-    ctx.save();
-
-    ctx.translate(x, y);
-
-    // Rotate like a coin flipping
-    ctx.scale(scaleX, 1);
-
-    // Pancake shadow
-    ctx.fillStyle = "rgba(0,0,0,0.25)";
-    ctx.beginPath();
-    ctx.ellipse(5, 18, 115, 39, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Pancake bottom
-    ctx.fillStyle = "#A85D20";
-    ctx.beginPath();
-    ctx.ellipse(0, 12, 110, 39, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Pancake side
-    ctx.fillStyle = "#D98932";
-    ctx.beginPath();
-    ctx.ellipse(0, 5, 110, 39, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Golden pancake top
-    ctx.fillStyle = "#F7C267";
-    ctx.beginPath();
-    ctx.ellipse(0, -2, 110, 39, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = "#B96B29";
-    ctx.lineWidth = 4;
-    ctx.stroke();
-
-    // Butter
-    ctx.fillStyle = "#FFF0A3";
-    ctx.beginPath();
-    ctx.roundRect(-22, -20, 45, 23, 6);
-    ctx.fill();
-
-    // Syrup on top
-    ctx.fillStyle = "#9C4B19";
-    ctx.beginPath();
-    ctx.ellipse(55, -7, 24, 12, 0.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-}
-
-// Draw the large syrup splash
-function drawSplash(radius) {
-    if (radius <= 0) return;
-
-    const cx = width / 2;
-    const cy = height / 2;
-
-    ctx.save();
-
-    ctx.translate(cx, cy);
-
-    // Main syrup blob
-    ctx.beginPath();
-
-    const points = 100;
-
-    for (let i = 0; i <= points; i++) {
-        const angle = (i / points) * Math.PI * 2;
-
-        const variation =
-            1 + Math.sin(angle * 9) * 0.045
-            + Math.sin(angle * 17) * 0.025;
-
-        const r = radius * variation;
-
-        const x = Math.cos(angle) * r;
-        const y = Math.sin(angle) * r;
-
-        if (i === 0) {
-            ctx.moveTo(x, y);
-        } else {
-            ctx.lineTo(x, y);
-        }
-    }
-
-    ctx.closePath();
-
-    ctx.fillStyle = "#F6A623";
-    ctx.fill();
-
-    ctx.strokeStyle = "#B96A18";
-    ctx.lineWidth = 9;
-    ctx.stroke();
-
-    // Glossy syrup highlights
-    ctx.globalAlpha = 0.22;
-    ctx.fillStyle = "#FFF0A3";
-
-    ctx.beginPath();
-    ctx.ellipse(-radius * 0.3, -radius * 0.25,
-        radius * 0.16, radius * 0.05, -0.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-}
-
-// Update the droplets using gravity and drag
+// UPDATE DROPLETS WITH GRAVITY
 function updateDroplets(dt) {
-    for (const drop of droplets) {
-        drop.vx *= Math.pow(0.985, dt * 60);
-        drop.vy += drop.gravity * dt;
+    for (const d of droplets) {
+        d.vx *= Math.pow(0.985, dt * 60);
+        d.vy += 850 * dt;
 
-        drop.x += drop.vx * dt;
-        drop.y += drop.vy * dt;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
 
-        drop.life -= dt;
+        d.life -= dt;
     }
 
     droplets = droplets.filter(d => d.life > 0);
 }
 
-// Draw the syrup droplets
+// DRAW DROPLETS
 function drawDroplets() {
-    ctx.fillStyle = "#D77A19";
+    for (const d of droplets) {
+        ctx.fillStyle = "#B95E16";
 
-    for (const drop of droplets) {
         ctx.beginPath();
         ctx.ellipse(
-            drop.x,
-            drop.y,
-            drop.radius,
-            drop.radius * 0.8,
+            d.x,
+            d.y,
+            d.radius,
+            d.radius * 0.8,
             0,
             0,
             Math.PI * 2
@@ -194,106 +124,152 @@ function drawDroplets() {
     }
 }
 
-// Animation loop
+// DRAW CARTOON SYRUP
+function drawSyrup(radius) {
+    if (radius <= 0) return;
+
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+
+    ctx.beginPath();
+
+    const points = 120;
+
+    for (let i = 0; i <= points; i++) {
+        const a = i / points * Math.PI * 2;
+
+        const variation =
+            1 +
+            Math.sin(a * 7) * 0.13 +
+            Math.sin(a * 13) * 0.07;
+
+        const r = radius * variation;
+
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+
+    ctx.closePath();
+
+    ctx.fillStyle = "#F6A623";
+    ctx.fill();
+
+    ctx.strokeStyle = "#B96A18";
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+    // Glossy highlight
+    ctx.globalAlpha = 0.25;
+    ctx.fillStyle = "#FFF0A3";
+    ctx.beginPath();
+    ctx.ellipse(-radius * 0.25, -radius * 0.3,
+        radius * 0.22, radius * 0.055,
+        -0.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+// MAIN ANIMATION
 function animate(now) {
-    if (!started) return;
+    if (!running) return;
 
     const elapsed = (now - startTime) / 1000;
-    const dt = Math.min((now - (animate.lastTime || now)) / 1000, 0.033);
+    const dt = Math.min((now - lastTime) / 1000, 0.033);
 
-    animate.lastTime = now;
+    lastTime = now;
 
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, W, H);
 
-    const centerX = width / 2;
-    const centerY = height / 2;
+    // TIMING
+    const flipDuration = 1.6;
+    const impactTime = 1.6;
+    const slideTime = 4.2;
+    const finishTime = 6.5;
 
-    // Pancake flight and coin flip
-    const flight = Math.min(elapsed / 1.4, 1);
+    // PANCAKE FLIP
+    const progress = Math.min(elapsed / flipDuration, 1);
 
-    const flightEase = 1 - Math.pow(1 - flight, 3);
+    const flip = progress * Math.PI * 4;
+
+    const arc = Math.sin(progress * Math.PI);
 
     const pancakeY =
-        height + 150 -
-        (height + 150 - centerY) * flightEase;
+        H + 150 -
+        progress * (H + 150 - H / 2) -
+        arc * H * 0.32;
 
-    // Two complete coin rotations
-    const rotation = flight * Math.PI * 4;
-
-    // Face becomes narrow when edge-on
-    const pancakeScaleX = Math.max(
-        0.06,
-        Math.abs(Math.cos(rotation))
-    );
-
-    // Small landing bounce
+    // BOUNCE
     let bounce = 0;
 
-    if (elapsed > 1.4) {
-        const t = elapsed - 1.4;
-        bounce = Math.abs(Math.sin(t * 12)) * Math.exp(-t * 5) * 18;
+    if (elapsed > impactTime) {
+        const t = elapsed - impactTime;
+        bounce = Math.sin(t * 13) * Math.exp(-t * 5) * 18;
     }
 
-    // Splash grows rapidly after impact
-    let splashRadius = 0;
-
-    if (elapsed > 1.25) {
-        const t = Math.min((elapsed - 1.25) / 0.55, 1);
-        const eased = 1 - Math.pow(1 - t, 4);
-
-        splashRadius = eased * Math.max(width, height) * 1.15;
-    }
-
-    // Release syrup droplets on impact
-    if (elapsed >= 1.25 && droplets.length === 0) {
+    // IMPACT
+    if (elapsed >= impactTime && !impactStarted) {
+        impactStarted = true;
         createDroplets();
     }
 
-    if (elapsed >= 1.25 && elapsed < 3.4) {
+    // SYRUP EXPANSION
+    if (elapsed >= impactTime) {
+        const t = Math.min((elapsed - impactTime) / 0.8, 1);
+        const eased = 1 - Math.pow(1 - t, 4);
+
+        splashSize = eased * Math.max(W, H) * 1.15;
+    }
+
+    // DROPLET PHYSICS
+    if (elapsed >= impactTime && elapsed < slideTime) {
         updateDroplets(dt);
     }
 
-    // Slide the whole syrup scene down together
-    if (elapsed > 3.4) {
-        const t = Math.min((elapsed - 3.4) / 2.1, 1);
+    // EVERYTHING SLIDES DOWN TOGETHER
+    let slide = 0;
 
-        // Smooth movement with a little easing
-        slideProgress = t * t * (3 - 2 * t);
+    if (elapsed > slideTime) {
+        const t = Math.min(
+            (elapsed - slideTime) / (finishTime - slideTime),
+            1
+        );
+
+        slide = t * t * (3 - 2 * t) * H * 1.3;
     }
-
-    const slideY = slideProgress * height * 1.15;
 
     ctx.save();
-    ctx.translate(0, slideY);
+    ctx.translate(0, slide);
 
-    // Syrup first, pancake on top
-    drawSplash(splashRadius);
+    // SYRUP
+    drawSyrup(splashSize);
+    drawDroplets();
 
-    if (elapsed >= 1.25) {
-        drawDroplets();
-    }
-
-    // Pancake settles after the flip
-    if (elapsed < 1.4) {
+    // PANCAKE
+    if (elapsed < impactTime) {
         drawPancake(
-            centerX,
+            W / 2,
             pancakeY,
-            rotation,
-            pancakeScaleX
+            flip
         );
     } else {
         drawPancake(
-            centerX,
-            centerY + bounce,
+            W / 2,
+            H / 2,
             0,
-            1
+            bounce
         );
     }
 
     ctx.restore();
 
-    // Finish the animation
-    if (slideProgress >= 1) {
+    // FINISH
+    if (elapsed >= finishTime) {
+        running = false;
+
         canvas.style.display = "none";
         opening.remove();
 
@@ -304,23 +280,20 @@ function animate(now) {
     requestAnimationFrame(animate);
 }
 
-// START BUTTON
+// START
 startButton.addEventListener("click", () => {
-    if (started) return;
+    if (running) return;
 
-    started = true;
+    running = true;
+    impactStarted = false;
+    droplets = [];
+    splashSize = 0;
 
     opening.classList.add("started");
     canvas.style.display = "block";
 
     startTime = performance.now();
-    animate.lastTime = startTime;
+    lastTime = startTime;
 
     requestAnimationFrame(animate);
-});
-
-exploreButton.addEventListener("click", () => {
-    document.getElementById("introPanel").scrollIntoView({
-        behavior: "smooth"
-    });
 });
