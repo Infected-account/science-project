@@ -2,367 +2,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Operation: Cell Base</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* { box-sizing: border-box; }
+    <title>The Cell Kitchen</title>
 
-body {
-    margin: 0;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
-    background: #101812;
-    color: white;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-#scene {
-    width: 100vw;
-    height: 100vh;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(#819a91 0%, #b1bca0 55%, #64745a 56%);
-}
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Titan+One&display=swap" rel="stylesheet">
 
-#world {
-    position: absolute;
-    inset: 0;
-    width: 200vw;
-    height: 100%;
-    transition: transform 5s ease-in-out;
-}
-
-#world.driving {
-    transform: translateX(-100vw);
-}
-
-/* Base buildings */
-
-.building {
-    position: absolute;
-    bottom: 44%;
-    background: #687365;
-    border: 4px solid #39463a;
-    box-shadow: 8px 8px 0 #4a5948;
-}
-
-.building.one {
-    width: 220px;
-    height: 160px;
-    left: 12%;
-}
-
-.building.two {
-    width: 280px;
-    height: 190px;
-    left: 65%;
-}
-
-.building::after {
-    content: "MILITARY";
-    position: absolute;
-    top: 30%;
-    width: 100%;
-    text-align: center;
-    font-weight: bold;
-    letter-spacing: 4px;
-    color: #d5dbc9;
-}
-
-.gate {
-    position: absolute;
-    bottom: 43%;
-    left: 42%;
-    width: 16%;
-    height: 140px;
-    border: 12px solid #354236;
-    border-bottom: none;
-}
-
-.gate::before {
-    content: "AUTHORIZED PERSONNEL ONLY";
-    position: absolute;
-    top: -35px;
-    width: 100%;
-    text-align: center;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* Ground */
-
-.ground {
-    position: absolute;
-    bottom: 0;
-    height: 45%;
-    width: 200vw;
-    background: #58664b;
-}
-
-.road {
-    position: absolute;
-    bottom: 0;
-    height: 28%;
-    width: 200vw;
-    background: #343b39;
-}
-
-.road::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    top: 50%;
-    border-top: 5px dashed #d0c9a3;
-}
-
-/* Vehicle */
-
-#car {
-    position: absolute;
-    z-index: 5;
-    width: 240px;
-    height: 110px;
-    bottom: 12%;
-    left: -280px;
-}
-
-#car.arriving {
-    animation: arrive 3s ease-in-out forwards;
-}
-
-#car.departing {
-    left: 38%;
-    animation: bounce 0.3s infinite alternate;
-}
-
-@keyframes arrive {
-    from { left: -280px; }
-    to { left: 38%; }
-}
-
-@keyframes bounce {
-    from { transform: translateY(0); }
-    to { transform: translateY(-2px); }
-}
-
-.car-body {
-    position: absolute;
-    bottom: 15px;
-    width: 240px;
-    height: 55px;
-    background: #53644a;
-    border: 4px solid #28372c;
-    border-radius: 18px 30px 10px 10px;
-}
-
-.car-top {
-    position: absolute;
-    bottom: 65px;
-    left: 65px;
-    width: 115px;
-    height: 42px;
-    background: #465741;
-    border: 4px solid #28372c;
-    border-radius: 25px 30px 0 0;
-}
-
-.window {
-    position: absolute;
-    left: 76px;
-    bottom: 70px;
-    width: 40px;
-    height: 29px;
-    background: #9db7b0;
-    border-radius: 12px 12px 0 0;
-}
-
-.window.second { left: 123px; }
-
-.wheel {
-    position: absolute;
-    bottom: 0;
-    left: 35px;
-    width: 43px;
-    height: 43px;
-    background: #171c1a;
-    border: 7px solid #707b70;
-    border-radius: 50%;
-}
-
-.wheel.second { left: 175px; }
-
-#car.arriving .wheel,
-#car.departing .wheel {
-    animation: spin 0.4s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-/* Headlights: attached to the front bumper */
-
-.headlight {
-    position: absolute;
-    right: 2px;
-    bottom: 43px;
-    width: 13px;
-    height: 15px;
-    background: #fff4b5;
-    border: 2px solid #a9a17c;
-    border-radius: 4px;
-    box-shadow: 0 0 12px 4px #fff1a055;
-    z-index: 3;
-}
-
-/* Arrival message */
-
-#message {
-    position: absolute;
-    z-index: 8;
-    top: 12%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #111a15dd;
-    border: 2px solid #a8bd91;
-    padding: 15px 25px;
-    text-align: center;
-    display: none;
-    width: max-content;
-    max-width: 90%;
-    letter-spacing: 2px;
-}
-
-/* Screens */
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: #101812aa;
-    padding: 20px;
-}
-
-#briefing {
-    display: none;
-    background: #111a15;
-}
-
-h1 {
-    letter-spacing: 5px;
-    font-size: clamp(25px, 5vw, 48px);
-}
-
-p {
-    color: #c3d0c2;
-    letter-spacing: 2px;
-}
-
-button {
-    margin-top: 25px;
-    padding: 17px 45px;
-    color: white;
-    background: #536d43;
-    border: 2px solid #a8bd91;
-    font-size: 18px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #77945e;
-}
-</style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div id="scene">
+    <!-- INTRODUCTION UNDERNEATH THE ANIMATION -->
+    <main id="introPanel">
+        <section class="intro-content">
+            <p class="eyebrow">A delicious biology adventure</p>
+            <h1>Welcome to the Cell Kitchen!</h1>
+            <p>
+                What if a eukaryotic cell worked like a kitchen?
+                Every structure has a job, and every job helps
+                keep the whole system running.
+            </p>
 
-    <div id="world">
-        <div class="building one"></div>
-        <div class="building two"></div>
-        <div class="gate"></div>
-        <div class="ground"></div>
-        <div class="road"></div>
+            <button id="exploreButton">Let's Explore!</button>
+        </section>
+    </main>
+
+    <!-- OPENING ANIMATION -->
+    <div id="opening">
+
+        <button id="startButton">START!</button>
+
+        <div class="syrup-splash">
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <path d="
+                    M500 500
+                    L450 0 L550 0
+                    L540 390 L700 40
+                    L660 430 L950 150
+                    L760 490 L1000 400
+                    L790 560 L1000 700
+                    L730 650 L900 1000
+                    L600 700 L550 1000
+                    L480 690 L300 1000
+                    L390 650 L50 850
+                    L340 550 L0 400
+                    L350 450 L100 100
+                    L440 390 Z
+                " fill="#F6A623"/>
+
+                <circle cx="110" cy="240" r="65" fill="#F6A623"/>
+                <circle cx="850" cy="270" r="80" fill="#F6A623"/>
+                <circle cx="900" cy="780" r="90" fill="#F6A623"/>
+                <circle cx="150" cy="760" r="75" fill="#F6A623"/>
+                <circle cx="500" cy="80" r="60" fill="#F6A623"/>
+            </svg>
+        </div>
+
+        <!-- CARTOON PANCAKE -->
+        <div class="pancake">
+
+            <div class="pancake-bottom"></div>
+            <div class="pancake-middle"></div>
+
+            <div class="pancake-top">
+                <div class="butter"></div>
+                <div class="syrup-drip drip-one"></div>
+                <div class="syrup-drip drip-two"></div>
+                <div class="syrup-drip drip-three"></div>
+            </div>
+
+        </div>
+
     </div>
 
-    <!-- Vehicle stays in camera view -->
-    <div id="car">
-        <div class="car-top"></div>
-        <div class="window"></div>
-        <div class="window second"></div>
-        <div class="car-body"></div>
-        <div class="wheel"></div>
-        <div class="wheel second"></div>
-        <div class="headlight"></div>
-    </div>
-
-    <div id="message">
-        TRANSPORT ARRIVED.<br>
-        PLEASE BOARD.
-    </div>
-
-    <div id="startScreen" class="overlay">
-        <h1>OPERATION: CELL BASE</h1>
-        <p>MILITARY INSTALLATION // ACCESS REQUIRED</p>
-        <button onclick="startMission()">START</button>
-    </div>
-
-    <div id="briefing" class="overlay">
-        <h1>WELCOME TO THE BASE</h1>
-        <p>TRANSPORT COMPLETE.</p>
-        <p>YOUR BIOLOGICAL BRIEFING IS READY.</p>
-        <button onclick="location.reload()">RESTART</button>
-    </div>
-
-</div>
-
-<script>
-function startMission() {
-
-    const car = document.getElementById("car");
-    const start = document.getElementById("startScreen");
-    const message = document.getElementById("message");
-    const briefing = document.getElementById("briefing");
-    const world = document.getElementById("world");
-
-    start.style.display = "none";
-
-    // Vehicle arrives
-    car.classList.add("arriving");
-
-    setTimeout(() => {
-        message.style.display = "block";
-    }, 3000);
-
-    // Passenger boards
-    setTimeout(() => {
-
-        message.style.display = "none";
-
-        car.classList.remove("arriving");
-        car.classList.add("departing");
-
-        // Camera follows vehicle
-        world.classList.add("driving");
-
-    }, 5500);
-
-    // Journey complete
-    setTimeout(() => {
-        briefing.style.display = "flex";
-    }, 10600);
-}
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>
