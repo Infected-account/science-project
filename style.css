@@ -615,3 +615,103 @@ button {
         padding: 18px;
     }
 }
+
+
+/* ==================================
+   INTERACTIVE ORGANELLE DATABASE
+================================== */
+
+const organelleDescriptions = {
+    "Cell Wall": {
+        title: "Cell Wall",
+        description: "A rigid outer layer that supports, protects, and helps maintain the shape of plant cells. Kitchen analogy: the sturdy walls of the kitchen building."
+    },
+
+    "Cell Membrane": {
+        title: "Cell Membrane",
+        description: "A selectively permeable barrier that controls what enters and leaves the cell. Kitchen analogy: the doors and security checkpoint."
+    },
+
+    "Cytoplasm": {
+        title: "Cytoplasm",
+        description: "A jelly-like material inside the cell where many cellular activities take place. Kitchen analogy: the workspace where everything happens."
+    },
+
+    "Nucleus": {
+        title: "Nucleus",
+        description: "Contains most of the cell's DNA and helps control the cell's activities. Kitchen analogy: the head office where important instructions are kept."
+    },
+
+    "Nucleolus": {
+        title: "Nucleolus",
+        description: "A region inside the nucleus where ribosome components are made and assembled. Kitchen analogy: a station that prepares the equipment used by other workers."
+    },
+
+    "Ribosomes": {
+        title: "Ribosomes",
+        description: "Build proteins by joining amino acids together according to genetic instructions. Kitchen analogy: the cooks preparing the recipes."
+    },
+
+    "Rough ER": {
+        title: "Rough Endoplasmic Reticulum",
+        description: "A membrane network covered with ribosomes. It helps make and process proteins. Kitchen analogy: a preparation counter where ingredients are assembled."
+    },
+
+    "Smooth ER": {
+        title: "Smooth Endoplasmic Reticulum",
+        description: "A membrane network that helps make lipids and helps detoxify certain substances. Kitchen analogy: a station that prepares oils and handles cleanup."
+    },
+
+    "Golgi Apparatus": {
+        title: "Golgi Apparatus",
+        description: "Modifies, sorts, and packages proteins and lipids for transport. Kitchen analogy: the packing and delivery counter."
+    },
+
+    "Mitochondria": {
+        title: "Mitochondria",
+        description: "Produce much of the energy the cell uses in the form of ATP through cellular respiration. Kitchen analogy: the power supply."
+    },
+
+    "Vesicles": {
+        title: "Vesicles",
+        description: "Small membrane-bound sacs that transport and store materials inside or outside the cell. Kitchen analogy: delivery containers moving supplies around."
+    },
+
+    "Lysosomes": {
+        title: "Lysosomes",
+        description: "Contain digestive enzymes that break down waste, worn-out cell parts, and other materials. Kitchen analogy: the waste-processing and recycling station."
+    },
+
+    "Chloroplasts": {
+        title: "Chloroplasts",
+        description: "Found in plants and some other organisms. They capture light energy to carry out photosynthesis. Kitchen analogy: solar-powered food production."
+    },
+
+    "Large Central Vacuole": {
+        title: "Large Central Vacuole",
+        description: "A large storage compartment in plant cells that holds water and other materials. It also helps maintain pressure that supports the plant. Kitchen analogy: a huge storage tank."
+    }
+};
+
+const cellModel = document.querySelector(".cell-model");
+
+if (cellModel) {
+    cellModel.addEventListener("click", (event) => {
+        const organelle = event.target.closest(".organelle");
+
+        if (!organelle) return;
+
+        const name = organelle.dataset.name;
+        const info = organelleDescriptions[name];
+
+        if (!info) return;
+
+        document.getElementById("organelleName").textContent = info.title;
+        document.getElementById("organelleDescription").textContent = info.description;
+
+        document.getElementById("organelleInfo").scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    });
+}
