@@ -221,7 +221,7 @@ function animate(now) {
         const t = Math.min((elapsed - impactTime) / 0.8, 1);
         const eased = 1 - Math.pow(1 - t, 4);
 
-        splashSize = eased * Math.max(W, H) * 0.65;
+        splashSize = eased * Math.max(W, H) * 0.32;
     }
 
     // DROPLET PHYSICS
