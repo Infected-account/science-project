@@ -715,3 +715,355 @@ if (cellModel) {
         });
     });
 }
+
+
+/* ==============================
+   INTERACTIVE EUKARYOTIC CELL
+============================== */
+
+.cell-exhibit {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.cell-diagram {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 1.55;
+    position: relative;
+    border-radius: 25%;
+    background:
+        radial-gradient(ellipse, #d9f5dc 0%, #9acda9 65%, #6b9d80 100%);
+    box-shadow:
+        inset 0 0 35px #285b4266,
+        0 20px 50px #0008;
+    overflow: hidden;
+}
+
+/* Shared button styling */
+
+.organelle {
+    position: absolute;
+    cursor: pointer;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    transition: filter .2s, transform .2s, box-shadow .2s;
+    z-index: 3;
+}
+
+.organelle:hover {
+    filter: brightness(1.3);
+    transform: scale(1.08);
+    z-index: 20;
+}
+
+.organelle:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+    z-index: 25;
+}
+
+.organelle.selected {
+    filter: brightness(1.4);
+    box-shadow: 0 0 20px #ffffffcc;
+    z-index: 15;
+}
+
+/* Cell wall */
+
+.cell-wall {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 17px solid #9bba70;
+    border-radius: 25%;
+    background: transparent;
+    z-index: 1;
+    box-shadow: inset 0 0 0 3px #d5e6a1;
+}
+
+/* Cell membrane */
+
+.cell-membrane {
+    inset: 17px;
+    width: calc(100% - 34px);
+    height: calc(100% - 34px);
+    border: 5px solid #64a8c1;
+    border-radius: 24%;
+    background: transparent;
+    z-index: 2;
+}
+
+/* Cytoplasm */
+
+.cytoplasm-tag {
+    top: 46%;
+    left: 5%;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #579d83;
+    border: 2px solid #b4f2d2;
+    font-size: 11px;
+}
+
+/* Central vacuole */
+
+.vacuole {
+    top: 24%;
+    left: 43%;
+    width: 39%;
+    height: 57%;
+    border-radius: 40% 45% 42% 38%;
+    border: 5px solid #70b9e0;
+    background: linear-gradient(135deg, #b5eaff, #5eadd9);
+    color: #215b83;
+    box-shadow: inset -10px -12px 25px #3689bd55;
+    font-size: clamp(10px, 1.5vw, 17px);
+    z-index: 2;
+}
+
+/* Nucleus */
+
+.nucleus {
+    top: 32%;
+    left: 13%;
+    width: 20%;
+    height: 29%;
+    border-radius: 48%;
+    border: 5px solid #7554b5;
+    background: radial-gradient(circle at 35% 30%, #d4b4ff, #855bd0 70%);
+    box-shadow: inset -10px -10px 20px #42247788;
+    font-size: clamp(10px, 1.4vw, 16px);
+}
+
+/* Nucleolus */
+
+.nucleolus {
+    top: 40%;
+    left: 20%;
+    width: 7%;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffb0d5, #bd397f);
+    border: 3px solid #8f2865;
+    z-index: 5;
+}
+
+/* Rough ER */
+
+.rough-er {
+    top: 17%;
+    left: 11%;
+    width: 29%;
+    height: 12%;
+    border: 3px solid #e6a04e;
+    border-radius: 45%;
+    background: repeating-linear-gradient(
+        0deg,
+        #e7a85d,
+        #e7a85d 5px,
+        #9b653d 7px,
+        #9b653d 9px
+    );
+    transform: rotate(-12deg);
+    font-size: 11px;
+}
+
+/* Smooth ER */
+
+.smooth-er {
+    top: 62%;
+    left: 9%;
+    width: 29%;
+    height: 12%;
+    border: 3px solid #e3bd65;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+        0deg,
+        #f3d47c,
+        #f3d47c 7px,
+        #bd9148 9px,
+        #bd9148 11px
+    );
+    transform: rotate(12deg);
+    font-size: 11px;
+}
+
+/* Golgi apparatus */
+
+.golgi {
+    top: 78%;
+    left: 15%;
+    width: 20%;
+    height: 11%;
+    border: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0 5px,
+        #e58cbd 6px 10px
+    );
+    border-radius: 50%;
+    filter: drop-shadow(0 0 3px #9c4b85);
+    color: #73335d;
+    font-size: 11px;
+}
+
+/* Mitochondria */
+
+.mitochondrion {
+    width: 15%;
+    height: 9%;
+    border: 4px solid #d66e40;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+        90deg,
+        #ffbd73 0 7px,
+        #b95a38 8px 11px
+    );
+    color: #713d28;
+    font-size: 12px;
+}
+
+.mito-one {
+    top: 9%;
+    left: 43%;
+    transform: rotate(-20deg);
+}
+
+.mito-two {
+    top: 77%;
+    left: 69%;
+    transform: rotate(25deg);
+}
+
+/* Chloroplasts */
+
+.chloroplast {
+    width: 16%;
+    height: 10%;
+    border: 4px solid #398c4d;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+        0deg,
+        #8cda83 0 5px,
+        #398c4d 6px 9px
+    );
+    color: #235f35;
+    font-size: 12px;
+}
+
+.chloro-one {
+    top: 12%;
+    left: 72%;
+    transform: rotate(20deg);
+}
+
+.chloro-two {
+    top: 81%;
+    left: 43%;
+    transform: rotate(-15deg);
+}
+
+/* Ribosomes */
+
+.ribosomes {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: 2px solid #fff0a0;
+    border-radius: 50%;
+    background: #c38b34;
+    box-shadow: 0 0 5px #8e5b21;
+}
+
+.ribo-one { top: 33%; left: 37%; }
+.ribo-two { top: 58%; left: 38%; }
+.ribo-three { top: 70%; left: 57%; }
+
+/* Vesicles */
+
+.vesicle {
+    width: 27px;
+    height: 27px;
+    border: 3px solid #d9a5ef;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #bd80d7);
+}
+
+.vesicle-one { top: 30%; left: 84%; }
+.vesicle-two { top: 69%; left: 84%; }
+
+/* Lysosomes */
+
+.lysosome {
+    width: 29px;
+    height: 29px;
+    border: 3px solid #c58a35;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffdc77, #d68c31);
+}
+
+.lysosome-one { top: 42%; left: 85%; }
+.lysosome-two { top: 58%; left: 9%; }
+
+/* Information panel */
+
+.organelle-info {
+    width: 100%;
+    max-width: 750px;
+    padding: 25px;
+    border-radius: 20px;
+    background: #24364b;
+    border: 1px solid #52728c;
+    color: white;
+    text-align: left;
+    box-sizing: border-box;
+    min-height: 145px;
+    box-shadow: 0 10px 25px #0004;
+}
+
+.info-eyebrow {
+    color: #8bd8c7;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.organelle-info h2 {
+    font-family: 'Titan One', cursive;
+    margin: 8px 0;
+    color: #a6f0d6;
+}
+
+.organelle-info p:last-child {
+    line-height: 1.7;
+    color: #dce9f3;
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+    .cell-diagram {
+        aspect-ratio: 1.1;
+    }
+
+    .cell-wall {
+        border-width: 10px;
+    }
+
+    .cell-membrane {
+        inset: 10px;
+        width: calc(100% - 20px);
+        height: calc(100% - 20px);
+    }
+
+    .organelle-info {
+        padding: 18px;
+    }
+}
