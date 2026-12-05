@@ -4,24 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>The Cell Kitchen</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Titan+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Titan+One&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- INTRODUCTION UNDERNEATH THE ANIMATION -->
     <main id="introPanel">
         <section class="intro-content">
             <p class="eyebrow">A delicious biology adventure</p>
             <h1>Welcome to the Cell Kitchen!</h1>
+
             <p>
                 What if a eukaryotic cell worked like a kitchen?
                 Every structure has a job, and every job helps
@@ -32,52 +27,10 @@
         </section>
     </main>
 
-    <!-- OPENING ANIMATION -->
+    <canvas id="animationCanvas"></canvas>
+
     <div id="opening">
-
         <button id="startButton">START!</button>
-
-        <div class="syrup-splash">
-            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                <path d="
-                    M500 500
-                    L450 0 L550 0
-                    L540 390 L700 40
-                    L660 430 L950 150
-                    L760 490 L1000 400
-                    L790 560 L1000 700
-                    L730 650 L900 1000
-                    L600 700 L550 1000
-                    L480 690 L300 1000
-                    L390 650 L50 850
-                    L340 550 L0 400
-                    L350 450 L100 100
-                    L440 390 Z
-                " fill="#F6A623"/>
-
-                <circle cx="110" cy="240" r="65" fill="#F6A623"/>
-                <circle cx="850" cy="270" r="80" fill="#F6A623"/>
-                <circle cx="900" cy="780" r="90" fill="#F6A623"/>
-                <circle cx="150" cy="760" r="75" fill="#F6A623"/>
-                <circle cx="500" cy="80" r="60" fill="#F6A623"/>
-            </svg>
-        </div>
-
-        <!-- CARTOON PANCAKE -->
-        <div class="pancake">
-
-            <div class="pancake-bottom"></div>
-            <div class="pancake-middle"></div>
-
-            <div class="pancake-top">
-                <div class="butter"></div>
-                <div class="syrup-drip drip-one"></div>
-                <div class="syrup-drip drip-two"></div>
-                <div class="syrup-drip drip-three"></div>
-            </div>
-
-        </div>
-
     </div>
 
     <script src="script.js"></script>
