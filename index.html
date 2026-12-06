@@ -4,235 +4,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kingdom of Eukaryota</title>
+  <title>The Kingdom of Eukaryota</title>
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <span>✦</span>
+  <div class="ambient"></div>
+
+  <header class="royal-header">
+    <div class="crest">♜</div>
     <div>
-      <strong>KINGDOM OF EUKARYOTA</strong>
-      <small>THE ROYAL CELL ARCHIVE</small>
+      <h1>THE KINGDOM OF EUKARYOTA</h1>
+      <p>BY ORDER OF THE CROWN, LIFE SHALL ENDURE.</p>
     </div>
-  </div>
+    <div class="crest">♜</div>
+  </header>
 
-  <nav>
-    <a href="#kingdom">The Kingdom</a>
-    <a href="#archives">Royal Archives</a>
-    <a href="#field-guide">Field Guide</a>
-  </nav>
-</header>
+  <main>
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">THE SOVEREIGN'S DOMAIN</p>
+        <h2>ENTER THE<br><span>FORBIDDEN REALM</span></h2>
+        <p class="motto">"By Order of the Crown, Life Shall Endure."</p>
+        <button id="enter-kingdom">ENTER THE KINGDOM</button>
+        <div class="scroll-hint">▼ &nbsp; DESCEND INTO THE REALM &nbsp; ▼</div>
+      </div>
+    </section>
 
-<main>
+    <section class="decree">
+      <p class="eyebrow">ROYAL PROCLAMATION</p>
+      <h2>A KINGDOM BUILT UPON LIFE</h2>
+      <p>
+        Beneath the crown lies a complex realm of countless
+        structures, each entrusted with a sacred duty.
+        Together, they sustain the Kingdom of Eukaryota.
+      </p>
+      <div class="signature">— The Sovereign</div>
+    </section>
 
-<section class="hero" id="kingdom">
-  <div class="hero-copy">
-    <p class="eyebrow">A STUDY OF THE LIVING REALM</p>
+    <section class="archives" id="archives">
+      <p class="eyebrow">THE ROYAL ARCHIVES</p>
+      <h2>THE KINGDOM'S INNER REALM</h2>
+      <p class="section-intro">
+        Select a royal structure to uncover its purpose.
+      </p>
 
-    <h1>Welcome to the<br>
-      <em>Kingdom</em> of Eukaryota
-    </h1>
+      <div class="kingdom-layout">
+        <div class="map">
+          <h3>THE LIVING DOMAIN</h3>
+          <div class="cell-wall">
+            <div class="cell-membrane">
+              <button class="place nucleus" data-organ="nucleus">ROYAL CASTLE</button>
+              <button class="place mitochondria" data-organ="mitochondria">FOUNDRY</button>
+              <button class="place golgi" data-organ="golgi">POSTAL HALL</button>
+              <button class="place rough-er" data-organ="roughER">WORKSHOPS</button>
+              <button class="place smooth-er" data-organ="smoothER">ALCHEMY HALL</button>
+              <button class="place ribosomes" data-organ="ribosomes">ARTISANS</button>
+              <button class="place chloroplast" data-organ="chloroplasts">SUN TEMPLE</button>
+              <button class="place vacuole" data-organ="vacuole">TREASURY</button>
+              <button class="place nucleolus" data-organ="nucleolus">ROYAL ADVISOR</button>
+              <button class="place lysosome" data-organ="lysosomes">PURIFIERS</button>
+              <button class="place vesicles" data-organ="vesicles">COURIERS</button>
+            </div>
+          </div>
+          <p class="map-caption">THE SOVEREIGN'S TERRITORY</p>
+        </div>
 
-    <p>
-      Beyond the fortress walls lies a living kingdom.
-      Every chamber, workshop, and royal institution
-      has a purpose.
-    </p>
-
-    <a class="primary-button" href="#archives">
-      ENTER THE KINGDOM ↗
-    </a>
-
-    <p class="footnote">
-      BIOLOGY FIELD GUIDE · PLANT EUKARYOTIC CELL
-    </p>
-  </div>
-
-  <div class="castle">
-    <div class="moon"></div>
-    <div class="tower left"></div>
-    <div class="tower right"></div>
-    <div class="main-castle">
-      <div class="window"></div>
-      <div class="door"></div>
-    </div>
-    <div class="castle-caption">
-      ONE REALM. MANY PARTS. ONE PURPOSE.
-    </div>
-  </div>
-</section>
-
-<section class="decree">
-  ✦ ROYAL DECREE ✦
-  <p>
-    This kingdom represents a plant cell.
-    Its walls, solar gardens, and great water reserve
-    help distinguish it from an animal cell.
-  </p>
-</section>
-
-<section class="archives" id="archives">
-
-  <div class="section-heading">
-    <p class="eyebrow">THE GRAND ATLAS · VOL. I</p>
-    <h2>Explore the <em>Living Realm</em></h2>
-    <p>Select a location to discover its biological purpose.</p>
-  </div>
-
-  <div class="kingdom-layout">
-
-    <div class="map">
-      <h3>✦ THE ROYAL DOMAIN ✦</h3>
-
-      <div class="cell-wall">
-        <div class="cell-membrane">
-
-          <button class="place nucleus" data-organelle="nucleus">
-            ♜<small>PALACE</small>
-          </button>
-
-          <button class="place nucleolus" data-organelle="nucleolus">
-            ●<small>COUNCIL</small>
-          </button>
-
-          <button class="place mitochondria" data-organelle="mitochondria">
-            ϟ<small>POWER</small>
-          </button>
-
-          <button class="place golgi" data-organelle="golgi">
-            ▤<small>POST OFFICE</small>
-          </button>
-
-          <button class="place rough-er" data-organelle="rough-er">
-            ⚒<small>WORKSHOPS</small>
-          </button>
-
-          <button class="place smooth-er" data-organelle="smooth-er">
-            ⚗<small>ALCHEMY</small>
-          </button>
-
-          <button class="place ribosomes" data-organelle="ribosomes">
-            ✣<small>CRAFTSMEN</small>
-          </button>
-
-          <button class="place vesicles" data-organelle="vesicles">
-            ◇<small>MESSENGERS</small>
-          </button>
-
-          <button class="place lysosomes" data-organelle="lysosomes">
-            ♧<small>CLEANUP</small>
-          </button>
-
-          <button class="place chloroplasts" data-organelle="chloroplasts">
-            ☼<small>SOLAR GARDENS</small>
-          </button>
-
-          <button class="place vacuole" data-organelle="vacuole">
-            ♜<small>RESERVOIR</small>
-          </button>
-
+        <div class="archive-card">
+          <p class="eyebrow">ROYAL RECORD</p>
+          <h3 id="organ-title">Awaiting Selection</h3>
+          <div class="ornament">✦ ━━━━━ ✦</div>
+          <p id="organ-description">
+            Select a location on the kingdom map to inspect its
+            duties and biological purpose.
+          </p>
+          <button id="next-entry">NEXT RECORD →</button>
         </div>
       </div>
+    </section>
 
-      <p class="map-caption">
-        THE FORTRESS OF LIFE
-      </p>
-    </div>
-
-    <aside class="archive-card">
-      <p class="eyebrow">ROYAL ARCHIVE ENTRY</p>
-
-      <div id="entry-icon">✦</div>
-
-      <small id="entry-number">NO. 00</small>
-
-      <h2 id="entry-title">The Kingdom Awaits</h2>
-
-      <p id="entry-analogy">
-        Select a building on the royal map.
-      </p>
-
-      <hr>
-
-      <h3>BIOLOGICAL FUNCTION</h3>
-
-      <p id="entry-function">
-        Every organelle has a specialized responsibility.
-      </p>
-
-      <div class="fact-box">
-        <strong>FIELD NOTE:</strong>
-        <p id="entry-fact">
-          Plant cells contain several structures
-          that animal cells do not.
-        </p>
+    <section class="field-guide">
+      <p class="eyebrow">THE OUTER DEFENSES</p>
+      <h2>THE KINGDOM'S PROTECTORS</h2>
+      <div class="guide-grid">
+        <article>
+          <span>♜</span>
+          <h3>THE STONE WALL</h3>
+          <p>The cell wall provides structural support and protection.</p>
+        </article>
+        <article>
+          <span>⚔</span>
+          <h3>THE BORDER GUARD</h3>
+          <p>The cell membrane controls what enters and leaves the cell.</p>
+        </article>
+        <article>
+          <span>✧</span>
+          <h3>THE KINGDOM GROUNDS</h3>
+          <p>The cytoplasm holds the organelles and supports cellular activity.</p>
+        </article>
       </div>
+    </section>
+  </main>
 
-      <button id="next-entry">
-        NEXT ARCHIVE ENTRY →
-      </button>
-    </aside>
+  <footer>
+    <p>THE KINGDOM OF EUKARYOTA</p>
+    <p>UNDER THE REIGN OF THE SOVEREIGN</p>
+    <p>✦ BY ORDER OF THE CROWN, LIFE SHALL ENDURE. ✦</p>
+  </footer>
 
-  </div>
-</section>
-
-<section class="field-guide" id="field-guide">
-  <p class="eyebrow">THE ROYAL FIELD GUIDE</p>
-  <h2>Beyond the <em>Castle Walls</em></h2>
-
-  <div class="guide-grid">
-
-    <article>
-      <span>01 · DEFENSE</span>
-      <h3>Cell Wall</h3>
-      <p>
-        The outer fortification. Provides structural
-        support and protection.
-      </p>
-    </article>
-
-    <article>
-      <span>02 · CONTROL</span>
-      <h3>Cell Membrane</h3>
-      <p>
-        The guarded entrance. Controls what enters
-        and leaves the cell.
-      </p>
-    </article>
-
-    <article>
-      <span>03 · ENVIRONMENT</span>
-      <h3>Cytoplasm</h3>
-      <p>
-        The kingdom's interior. Holds organelles
-        and supports many chemical reactions.
-      </p>
-    </article>
-
-  </div>
-</section>
-
-<section class="ending">
-  <p class="eyebrow">THE ROYAL LESSON</p>
-  <h2>A kingdom thrives when<br>
-    <em>every part serves its purpose.</em>
-  </h2>
-  <p>
-    Cells function through cooperation between
-    their specialized structures.
-  </p>
-  <a href="#kingdom">RETURN TO THE ROYAL GATES ↑</a>
-</section>
-
-</main>
-
-<footer>
-  ✦ KINGDOM OF EUKARYOTA ✦
-  <small>A STUDENT SCIENCE PROJECT</small>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
