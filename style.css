@@ -1,1069 +1,428 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+const canvas = document.getElementById("animationCanvas");
+const ctx = canvas.getContext("2d");
+
+const opening = document.getElementById("opening");
+const startButton = document.getElementById("startButton");
+
+let W, H;
+let running = false;
+let startTime = 0;
+let lastTime = 0;
+
+let droplets = [];
+let splashSize = 0;
+let impactStarted = false;
+
+function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-body {
-    background: #101014;
-    color: white;
-    font-family: 'Nunito', sans-serif;
-    overflow-x: hidden;
-}
+window.addEventListener("resize", resize);
+resize();
 
-#introPanel {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
+// PANCAKE DRAWING
+function drawPancake(x, y, flip, bounce = 0) {
+    ctx.save();
 
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s ease, transform 1s ease;
-}
+    ctx.translate(x, y + bounce);
 
-body.revealed #introPanel {
-    opacity: 1;
-    transform: translateY(0);
-}
+    // Actual coin-flip perspective
+    const squash = Math.cos(flip);
+    ctx.scale(1, Math.max(0.035, Math.abs(squash)));
 
-.intro-content {
-    max-width: 750px;
-    text-align: center;
-}
+    // Front and back of pancake
+    const backFacing = squash < 0;
 
-.eyebrow {
-    color: #F6A623;
-    font-weight: 900;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
+    ctx.fillStyle = backFacing ? "#C77A30" : "#A85D20";
+    ctx.beginPath();
+    ctx.ellipse(0, 8, 115, 43, 0, 0, Math.PI * 2);
+    ctx.fill();
 
-.intro-content h1 {
-    font-family: 'Titan One', cursive;
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    margin-bottom: 25px;
-}
+    ctx.fillStyle = backFacing ? "#E5A64D" : "#F7C267";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 115, 43, 0, 0, Math.PI * 2);
+    ctx.fill();
 
-.intro-content p {
-    font-size: 1.2rem;
-    line-height: 1.8;
-    color: #cccccc;
-}
+    ctx.strokeStyle = "#B96B29";
+    ctx.lineWidth = 5;
+    ctx.stroke();
 
-button {
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 900;
-}
+    if (!backFacing) {
+        // Butter
+        ctx.fillStyle = "#FFF0A3";
+        ctx.beginPath();
+        ctx.roundRect(-22, -19, 45, 25, 7);
+        ctx.fill();
 
-#exploreButton {
-    margin-top: 35px;
-    padding: 15px 35px;
-    border: none;
-    border-radius: 15px;
-    background: #F6A623;
-    color: #211509;
-    font-size: 1.1rem;
-}
-
-#opening {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    background: #101014;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#startButton {
-    padding: 18px 55px;
-    border: 3px solid white;
-    border-radius: 14px;
-    background: transparent;
-    color: white;
-    font-family: 'Titan One', cursive;
-    font-size: 2rem;
-    transition: transform .2s, opacity .3s;
-}
-
-#startButton:hover {
-    transform: scale(1.12);
-}
-
-#opening.started #startButton {
-    opacity: 0;
-    pointer-events: none;
-}
-
-#animationCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 11;
-    pointer-events: none;
-    display: none;
-}
-
-
-/* ==========================
-   SLIDE 2: CELL INTRODUCTION
-========================== */
-
-#cellSlide {
-    min-height: 100vh;
-    padding: 70px 7%;
-    background: #101b29;
-    color: white;
-    display: none;
-    opacity: 0;
-    box-sizing: border-box;
-}
-
-#cellSlide.visible {
-    display: block;
-    animation: slideAppear 1s ease forwards;
-}
-
-.slide-content {
-    max-width: 1100px;
-    margin: auto;
-    text-align: center;
-}
-
-#cellSlide .eyebrow {
-    color: #8bd8c7;
-    font-weight: 900;
-    letter-spacing: 4px;
-}
-
-#cellSlide h1 {
-    font-family: 'Titan One', cursive;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    margin: 15px 0;
-}
-
-#cellSlide .description {
-    max-width: 750px;
-    margin: 20px auto 40px;
-    font-size: 1.2rem;
-    line-height: 1.8;
-    color: #d4e0ed;
-}
-
-.cell-display {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 45px;
-    flex-wrap: wrap;
-}
-
-#cellImage {
-    width: min(100%, 570px);
-    filter: drop-shadow(0 15px 35px #0008);
-    animation: cellFloat 4s ease-in-out infinite;
-}
-
-.cell-labels {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    text-align: left;
-}
-
-.cell-label {
-    background: #24364b;
-    border: 1px solid #46647b;
-    padding: 16px 22px;
-    border-radius: 14px;
-    font-size: 1.1rem;
-    font-weight: 900;
-    opacity: 0;
-    animation: labelAppear 0.7s ease forwards;
-    animation-delay: var(--delay);
-}
-
-.cell-label span {
-    color: #8bd8c7;
-    margin-right: 12px;
-}
-
-.kitchen-note {
-    margin: 55px auto 0;
-    max-width: 700px;
-    padding: 25px;
-    background: #203d3b;
-    border-radius: 20px;
-    border: 1px solid #5a9d8c;
-}
-
-.kitchen-note h2 {
-    font-family: 'Titan One', cursive;
-    color: #a6f0d6;
-}
-
-.kitchen-note p {
-    color: #e0fff4;
-    line-height: 1.7;
-}
-
-@keyframes slideAppear {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
+        // Syrup puddle
+        ctx.fillStyle = "#9C4B19";
+        ctx.beginPath();
+        ctx.ellipse(58, -7, 27, 12, 0.2, 0, Math.PI * 2);
+        ctx.fill();
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    ctx.restore();
+}
+
+// CREATE SYRUP DROPLETS
+function createDroplets() {
+    droplets = [];
+
+    for (let i = 0; i < 75; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 200 + Math.random() * 750;
+
+        droplets.push({
+            x: W / 2,
+            y: H / 2,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: 4 + Math.random() * 13,
+            life: 2 + Math.random(),
+        });
     }
 }
 
-@keyframes labelAppear {
-    from {
-        opacity: 0;
-        transform: translateX(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
+// UPDATE DROPLETS WITH GRAVITY
+function updateDroplets(dt) {
+    for (const d of droplets) {
+        d.vx *= Math.pow(0.985, dt * 60);
+        d.vy += 850 * dt;
 
-@keyframes cellFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
-}
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
 
-
-/* ==================================
-   THE CSS EUKARYOTIC CELL MODEL
-================================== */
-
-.cell-display {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-    width: 100%;
-}
-
-.cell-model {
-    position: relative;
-    width: min(100%, 820px);
-    aspect-ratio: 1.4 / 1;
-    overflow: hidden;
-    border-radius: 30%;
-    background: #294b42;
-    border: 13px solid #a8d58b;
-    box-shadow:
-        0 0 0 5px #527c54,
-        0 20px 55px #0008,
-        inset 0 0 35px #102d27;
-    animation: cellBob 5s ease-in-out infinite;
-}
-
-.cell-wall {
-    position: absolute;
-    inset: 0;
-    border: 9px solid #b5e38e;
-    border-radius: 29%;
-    background: #b5e38e;
-    z-index: 0;
-    cursor: pointer;
-}
-
-.cell-membrane {
-    position: absolute;
-    inset: 10px;
-    border: 5px solid #70d4b0;
-    border-radius: 28%;
-    background: #b5e8b8;
-    box-shadow: inset 0 0 30px #4d9e7a;
-    z-index: 1;
-    cursor: pointer;
-}
-
-.cytoplasm {
-    position: absolute;
-    inset: 17px;
-    border-radius: 27%;
-    background:
-        radial-gradient(ellipse at 30% 30%, #e5f6bd, transparent 65%),
-        linear-gradient(135deg, #b7e5a4, #7bc79e);
-    z-index: 2;
-    cursor: pointer;
-}
-
-/* ORGANELLE BUTTON BASE */
-
-.organelle {
-    position: absolute;
-    border: 0;
-    cursor: pointer;
-    transition: filter .2s, transform .2s;
-    z-index: 5;
-}
-
-.organelle:hover,
-.organelle:focus-visible {
-    filter: brightness(1.3) drop-shadow(0 0 10px white);
-    transform: scale(1.12);
-    outline: none;
-}
-
-/* CENTRAL VACUOLE */
-
-.vacuole {
-    left: 38%;
-    top: 24%;
-    width: 43%;
-    height: 57%;
-    border-radius: 40% 48% 45% 38%;
-    background: linear-gradient(145deg, #9be5ef, #55a8d1);
-    border: 5px solid #d0faff;
-    box-shadow: inset -12px -12px 25px #317ca5,
-                0 5px 15px #397e9a88;
-    z-index: 4;
-}
-
-.vacuole-shine {
-    position: absolute;
-    left: 12%;
-    top: 10%;
-    width: 18%;
-    height: 65%;
-    border-radius: 50%;
-    background: #ffffff38;
-    transform: rotate(12deg);
-}
-
-.vacuole-text {
-    color: #174d6a;
-    font-size: clamp(8px, 1.3vw, 15px);
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-/* NUCLEUS */
-
-.nucleus {
-    left: 12%;
-    top: 35%;
-    width: 23%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f4c6ff, #a56bd2 70%);
-    border: 5px solid #e4b5ff;
-    box-shadow: inset -8px -8px 15px #65358e88,
-                0 5px 15px #70419b66;
-    z-index: 7;
-}
-
-.nucleolus {
-    left: 34%;
-    top: 34%;
-    width: 31%;
-    height: 31%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffe0a1, #e58a50);
-    border: 3px solid #fff0c4;
-    z-index: 8;
-}
-
-/* ROUGH ER */
-
-.rough-er {
-    left: 9%;
-    top: 17%;
-    width: 30%;
-    height: 20%;
-    background: transparent;
-    z-index: 8;
-}
-
-.rough-er span,
-.smooth-er span {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 8px;
-    border-radius: 50%;
-    background: #e98c70;
-    border: 2px solid #ffd0a4;
-}
-
-.rough-er span:nth-child(1) { top: 15%; transform: rotate(12deg); }
-.rough-er span:nth-child(2) { top: 43%; transform: rotate(-8deg); }
-.rough-er span:nth-child(3) { top: 70%; transform: rotate(10deg); }
-
-.rough-er i {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #69416e;
-}
-
-.rough-er i:nth-of-type(1) { left: 12%; top: 10%; }
-.rough-er i:nth-of-type(2) { left: 30%; top: 38%; }
-.rough-er i:nth-of-type(3) { left: 50%; top: 8%; }
-.rough-er i:nth-of-type(4) { left: 70%; top: 36%; }
-.rough-er i:nth-of-type(5) { left: 85%; top: 65%; }
-.rough-er i:nth-of-type(6) { left: 22%; top: 75%; }
-.rough-er i:nth-of-type(7) { left: 58%; top: 75%; }
-
-/* SMOOTH ER */
-
-.smooth-er {
-    left: 34%;
-    top: 9%;
-    width: 25%;
-    height: 17%;
-    background: transparent;
-    z-index: 8;
-}
-
-.smooth-er span:nth-child(1) { top: 15%; transform: rotate(-12deg); }
-.smooth-er span:nth-child(2) { top: 43%; transform: rotate(10deg); }
-.smooth-er span:nth-child(3) { top: 70%; transform: rotate(-8deg); }
-
-/* GOLGI APPARATUS */
-
-.golgi {
-    right: 7%;
-    top: 12%;
-    width: 23%;
-    height: 20%;
-    background: transparent;
-    z-index: 8;
-}
-
-.golgi span {
-    position: absolute;
-    left: 8%;
-    width: 80%;
-    height: 15%;
-    border-radius: 50%;
-    background: linear-gradient(#ffdc85, #e9a64c);
-    border: 2px solid #fff0ad;
-}
-
-.golgi span:nth-child(1) { top: 8%; transform: rotate(-9deg); }
-.golgi span:nth-child(2) { top: 30%; transform: rotate(5deg); }
-.golgi span:nth-child(3) { top: 52%; transform: rotate(-5deg); }
-.golgi span:nth-child(4) { top: 74%; transform: rotate(8deg); }
-
-.golgi i {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #f5c76b;
-    right: 0;
-}
-
-.golgi i:nth-of-type(1) { top: 0; }
-.golgi i:nth-of-type(2) { bottom: 0; }
-
-/* MITOCHONDRIA */
-
-.mitochondrion {
-    width: 15%;
-    height: 9%;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #ffbf73, #d95e48);
-    border: 3px solid #ffe0a5;
-    z-index: 9;
-}
-
-.mitochondrion span {
-    position: absolute;
-    inset: 20% 10%;
-    border-top: 3px solid #ffe5ae;
-    border-bottom: 3px solid #ffe5ae;
-    border-radius: 50%;
-    transform: rotate(-12deg);
-}
-
-.mito-one { left: 45%; bottom: 12%; transform: rotate(-20deg); }
-.mito-two { right: 9%; bottom: 28%; transform: rotate(25deg); }
-
-/* CHLOROPLASTS */
-
-.chloroplast {
-    width: 15%;
-    height: 10%;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #9be58d, #328b53);
-    border: 3px solid #d1ffc0;
-    z-index: 9;
-}
-
-.chloroplast span {
-    position: absolute;
-    top: 25%;
-    width: 22%;
-    height: 50%;
-    border-radius: 50%;
-    background: #246c42;
-    border: 1px solid #b4ed94;
-}
-
-.chloroplast span:nth-child(1) { left: 15%; }
-.chloroplast span:nth-child(2) { left: 40%; }
-.chloroplast span:nth-child(3) { left: 65%; }
-
-.chloroplast-one { left: 48%; top: 7%; transform: rotate(20deg); }
-.chloroplast-two { left: 9%; bottom: 12%; transform: rotate(-15deg); }
-
-/* LYSOSOMES */
-
-.lysosome {
-    width: 5%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #ffb8c9, #d94f82);
-    border: 2px solid #ffe1ed;
-    z-index: 10;
-}
-
-.lysosome-one { left: 35%; bottom: 16%; }
-.lysosome-two { right: 28%; top: 36%; }
-
-/* VESICLES */
-
-.vesicle {
-    width: 4%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, white, #f7bd72 60%, #ce8740);
-    border: 2px solid #fff1c8;
-    z-index: 10;
-}
-
-.vesicle-one { left: 33%; top: 30%; }
-.vesicle-two { right: 23%; top: 9%; }
-.vesicle-three { left: 42%; bottom: 27%; }
-
-/* RIBOSOMES */
-
-.ribosomes {
-    width: 8%;
-    height: 7%;
-    background:
-        radial-gradient(circle, #583a69 2px, transparent 3px) 0 0 / 12px 12px,
-        radial-gradient(circle, #583a69 2px, transparent 3px) 6px 6px / 12px 12px;
-    z-index: 11;
-}
-
-.ribosomes-one { left: 18%; top: 10%; }
-.ribosomes-two { left: 33%; top: 44%; }
-.ribosomes-three { right: 8%; bottom: 12%; }
-
-/* INFO PANEL */
-
-.organelle-info {
-    width: min(100%, 700px);
-    box-sizing: border-box;
-    padding: 25px;
-    border-radius: 18px;
-    background: #24364b;
-    border: 1px solid #52758a;
-    text-align: left;
-    min-height: 145px;
-}
-
-.info-eyebrow {
-    color: #8bd8c7;
-    font-size: .75rem;
-    font-weight: 900;
-    letter-spacing: 3px;
-}
-
-.organelle-info h2 {
-    color: #a6f0d6;
-    margin: 8px 0;
-    font-family: 'Titan One', cursive;
-}
-
-.organelle-info p:last-child {
-    color: #e0eaf2;
-    line-height: 1.6;
-}
-
-@keyframes cellBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-
-@media (max-width: 600px) {
-    .cell-model {
-        border-width: 8px;
+        d.life -= dt;
     }
 
-    .organelle-info {
-        padding: 18px;
+    droplets = droplets.filter(d => d.life > 0);
+}
+
+// DRAW DROPLETS
+function drawDroplets() {
+    for (const d of droplets) {
+        ctx.fillStyle = "#B95E16";
+
+        ctx.beginPath();
+        ctx.ellipse(
+            d.x,
+            d.y,
+            d.radius,
+            d.radius * 0.8,
+            0,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
     }
 }
 
+// DRAW CARTOON SYRUP
+function drawSyrup(radius) {
+    if (radius <= 0) return;
 
-/* ==================================
-   INTERACTIVE ORGANELLE DATABASE
-================================== */
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
 
-const organelleDescriptions = {
-    "Cell Wall": {
-        title: "Cell Wall",
-        description: "A rigid outer layer that supports, protects, and helps maintain the shape of plant cells. Kitchen analogy: the sturdy walls of the kitchen building."
+    ctx.beginPath();
+
+    const points = 120;
+
+    for (let i = 0; i <= points; i++) {
+        const a = i / points * Math.PI * 2;
+
+        const variation =
+            1 +
+            Math.sin(a * 7) * 0.13 +
+            Math.sin(a * 13) * 0.07;
+
+        const r = radius * variation;
+
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+
+    ctx.closePath();
+
+    ctx.fillStyle = "#F6A623";
+    ctx.fill();
+
+    ctx.strokeStyle = "#B96A18";
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+    // Glossy highlight
+    ctx.globalAlpha = 0.25;
+    ctx.fillStyle = "#FFF0A3";
+    ctx.beginPath();
+    ctx.ellipse(-radius * 0.25, -radius * 0.3,
+        radius * 0.22, radius * 0.055,
+        -0.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+// MAIN ANIMATION
+function animate(now) {
+    if (!running) return;
+
+    const elapsed = (now - startTime) / 1000;
+    const dt = Math.min((now - lastTime) / 1000, 0.033);
+
+    lastTime = now;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // TIMING
+    const flipDuration = 1.6;
+    const impactTime = 1.6;
+    const slideTime = 4.2;
+    const finishTime = 6.5;
+
+    // PANCAKE FLIP
+    const progress = Math.min(elapsed / flipDuration, 1);
+
+    const flip = progress * Math.PI * 4;
+
+    const arc = Math.sin(progress * Math.PI);
+
+    const pancakeY =
+        H + 150 -
+        progress * (H + 150 - H / 2) -
+        arc * H * 0.32;
+
+    // BOUNCE
+    let bounce = 0;
+
+    if (elapsed > impactTime) {
+        const t = elapsed - impactTime;
+        bounce = Math.sin(t * 13) * Math.exp(-t * 5) * 18;
+    }
+
+    // IMPACT
+    if (elapsed >= impactTime && !impactStarted) {
+        impactStarted = true;
+        createDroplets();
+    }
+
+    // SYRUP EXPANSION
+    if (elapsed >= impactTime) {
+        const t = Math.min((elapsed - impactTime) / 0.8, 1);
+        const eased = 1 - Math.pow(1 - t, 4);
+
+        splashSize = eased * Math.max(W, H) * 0.65;
+    }
+
+    // DROPLET PHYSICS
+    if (elapsed >= impactTime && elapsed < slideTime) {
+        updateDroplets(dt);
+    }
+
+    // EVERYTHING SLIDES DOWN TOGETHER
+    let slide = 0;
+
+    if (elapsed > slideTime) {
+        const t = Math.min(
+            (elapsed - slideTime) / (finishTime - slideTime),
+            1
+        );
+
+        slide = t * t * (3 - 2 * t) * H * 1.3;
+    }
+
+    ctx.save();
+    ctx.translate(0, slide);
+
+    // SYRUP
+    drawSyrup(splashSize);
+    drawDroplets();
+
+    // PANCAKE
+    if (elapsed < impactTime) {
+        drawPancake(
+            W / 2,
+            pancakeY,
+            flip
+        );
+    } else {
+        drawPancake(
+            W / 2,
+            H / 2,
+            0,
+            bounce
+        );
+    }
+
+    ctx.restore();
+
+    // FINISH
+    if (elapsed >= finishTime) {
+        running = false;
+
+        canvas.style.display = "none";
+        opening.remove();
+
+        document.body.classList.add("revealed");
+        return;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+// START
+startButton.addEventListener("click", () => {
+    if (running) return;
+
+    running = true;
+    impactStarted = false;
+    droplets = [];
+    splashSize = 0;
+
+    opening.classList.add("started");
+    canvas.style.display = "block";
+
+    startTime = performance.now();
+    lastTime = startTime;
+
+    requestAnimationFrame(animate);
+});
+
+
+
+// ==========================
+// SLIDE 2 TRANSITION
+// ==========================
+
+const exploreButton = document.getElementById("exploreButton");
+const cellSlide = document.getElementById("cellSlide");
+const introPanel = document.getElementById("introPanel");
+
+exploreButton.addEventListener("click", () => {
+    introPanel.style.display = "none";
+
+    cellSlide.style.display = "block";
+
+    requestAnimationFrame(() => {
+        cellSlide.classList.add("visible");
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+
+// ==============================
+// INTERACTIVE ORGANELLE EXHIBIT
+// ==============================
+
+const cellDiagram = document.getElementById("cellDiagram");
+const organelleName = document.getElementById("organelleName");
+const organelleDescription = document.getElementById("organelleDescription");
+
+const organelleData = {
+    cellWall: {
+        name: "Cell Wall",
+        description: "A rigid outer layer that supports and protects plant cells. In our kitchen analogy, it is the sturdy building surrounding the kitchen."
     },
 
-    "Cell Membrane": {
-        title: "Cell Membrane",
-        description: "A selectively permeable barrier that controls what enters and leaves the cell. Kitchen analogy: the doors and security checkpoint."
+    membrane: {
+        name: "Cell Membrane",
+        description: "Controls what enters and leaves the cell. Think of it as the kitchen's security checkpoint."
     },
 
-    "Cytoplasm": {
-        title: "Cytoplasm",
-        description: "A jelly-like material inside the cell where many cellular activities take place. Kitchen analogy: the workspace where everything happens."
+    cytoplasm: {
+        name: "Cytoplasm",
+        description: "The jelly-like material filling the cell, where many important chemical reactions happen. It is the workspace inside the kitchen."
     },
 
-    "Nucleus": {
-        title: "Nucleus",
-        description: "Contains most of the cell's DNA and helps control the cell's activities. Kitchen analogy: the head office where important instructions are kept."
+    nucleus: {
+        name: "Nucleus",
+        description: "Contains most of the cell's DNA and directs many cell activities. It is like the kitchen's management office."
     },
 
-    "Nucleolus": {
-        title: "Nucleolus",
-        description: "A region inside the nucleus where ribosome components are made and assembled. Kitchen analogy: a station that prepares the equipment used by other workers."
+    nucleolus: {
+        name: "Nucleolus",
+        description: "A region inside the nucleus where ribosome components are made. It is like a station that prepares important kitchen equipment."
     },
 
-    "Ribosomes": {
-        title: "Ribosomes",
-        description: "Build proteins by joining amino acids together according to genetic instructions. Kitchen analogy: the cooks preparing the recipes."
+    ribosomes: {
+        name: "Ribosomes",
+        description: "Build proteins by joining amino acids together. They are the kitchen's cooks, assembling the cell's products."
     },
 
-    "Rough ER": {
-        title: "Rough Endoplasmic Reticulum",
-        description: "A membrane network covered with ribosomes. It helps make and process proteins. Kitchen analogy: a preparation counter where ingredients are assembled."
+    roughER: {
+        name: "Rough Endoplasmic Reticulum",
+        description: "A membrane network covered in ribosomes. It helps make and process proteins, then moves them along for delivery."
     },
 
-    "Smooth ER": {
-        title: "Smooth Endoplasmic Reticulum",
-        description: "A membrane network that helps make lipids and helps detoxify certain substances. Kitchen analogy: a station that prepares oils and handles cleanup."
+    smoothER: {
+        name: "Smooth Endoplasmic Reticulum",
+        description: "Makes lipids and helps with detoxification and calcium storage. Think of it as a specialized preparation station."
     },
 
-    "Golgi Apparatus": {
-        title: "Golgi Apparatus",
-        description: "Modifies, sorts, and packages proteins and lipids for transport. Kitchen analogy: the packing and delivery counter."
+    golgi: {
+        name: "Golgi Apparatus",
+        description: "Modifies, sorts, and packages proteins and lipids for transport. It works like the kitchen's packaging and shipping department."
     },
 
-    "Mitochondria": {
-        title: "Mitochondria",
-        description: "Produce much of the energy the cell uses in the form of ATP through cellular respiration. Kitchen analogy: the power supply."
+    mitochondria: {
+        name: "Mitochondria",
+        description: "Produce much of the usable energy that powers the cell. They're the kitchen's power supply."
     },
 
-    "Vesicles": {
-        title: "Vesicles",
-        description: "Small membrane-bound sacs that transport and store materials inside or outside the cell. Kitchen analogy: delivery containers moving supplies around."
+    vesicles: {
+        name: "Vesicles",
+        description: "Small membrane-bound sacs that transport or store materials. They're the delivery containers moving supplies around."
     },
 
-    "Lysosomes": {
-        title: "Lysosomes",
-        description: "Contain digestive enzymes that break down waste, worn-out cell parts, and other materials. Kitchen analogy: the waste-processing and recycling station."
+    lysosomes: {
+        name: "Lysosomes",
+        description: "Contain enzymes that break down waste and worn-out cell parts. They're the kitchen's cleanup and recycling crew."
     },
 
-    "Chloroplasts": {
-        title: "Chloroplasts",
-        description: "Found in plants and some other organisms. They capture light energy to carry out photosynthesis. Kitchen analogy: solar-powered food production."
+    chloroplasts: {
+        name: "Chloroplasts",
+        description: "Capture light energy and use it in photosynthesis to help make sugars. They're the kitchen's solar-powered food production station."
     },
 
-    "Large Central Vacuole": {
-        title: "Large Central Vacuole",
-        description: "A large storage compartment in plant cells that holds water and other materials. It also helps maintain pressure that supports the plant. Kitchen analogy: a huge storage tank."
+    vacuole: {
+        name: "Large Central Vacuole",
+        description: "Stores water and other materials. In plant cells, it helps maintain pressure that keeps the cell firm. Think of it as a huge storage tank."
     }
 };
 
-const cellModel = document.querySelector(".cell-model");
+cellDiagram.addEventListener("click", (event) => {
+    const part = event.target.closest(".organelle");
 
-if (cellModel) {
-    cellModel.addEventListener("click", (event) => {
-        const organelle = event.target.closest(".organelle");
+    if (!part) return;
 
-        if (!organelle) return;
+    const key = part.dataset.key;
+    const info = organelleData[key];
 
-        const name = organelle.dataset.name;
-        const info = organelleDescriptions[name];
+    if (!info) return;
 
-        if (!info) return;
+    // Remove previous highlight
+    cellDiagram.querySelectorAll(".organelle.selected")
+        .forEach(element => element.classList.remove("selected"));
 
-        document.getElementById("organelleName").textContent = info.title;
-        document.getElementById("organelleDescription").textContent = info.description;
+    // Highlight clicked structure
+    cellDiagram.querySelectorAll(`[data-key="${key}"]`)
+        .forEach(element => element.classList.add("selected"));
 
-        document.getElementById("organelleInfo").scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    });
-}
-
-
-/* ==============================
-   INTERACTIVE EUKARYOTIC CELL
-============================== */
-
-.cell-exhibit {
-    width: 100%;
-    max-width: 1100px;
-    margin: 40px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-}
-
-.cell-diagram {
-    width: 100%;
-    max-width: 900px;
-    aspect-ratio: 1.55;
-    position: relative;
-    border-radius: 25%;
-    background:
-        radial-gradient(ellipse, #d9f5dc 0%, #9acda9 65%, #6b9d80 100%);
-    box-shadow:
-        inset 0 0 35px #285b4266,
-        0 20px 50px #0008;
-    overflow: hidden;
-}
-
-/* Shared button styling */
-
-.organelle {
-    position: absolute;
-    cursor: pointer;
-    color: white;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 900;
-    transition: filter .2s, transform .2s, box-shadow .2s;
-    z-index: 3;
-}
-
-.organelle:hover {
-    filter: brightness(1.3);
-    transform: scale(1.08);
-    z-index: 20;
-}
-
-.organelle:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px;
-    z-index: 25;
-}
-
-.organelle.selected {
-    filter: brightness(1.4);
-    box-shadow: 0 0 20px #ffffffcc;
-    z-index: 15;
-}
-
-/* Cell wall */
-
-.cell-wall {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 17px solid #9bba70;
-    border-radius: 25%;
-    background: transparent;
-    z-index: 1;
-    box-shadow: inset 0 0 0 3px #d5e6a1;
-}
-
-/* Cell membrane */
-
-.cell-membrane {
-    inset: 17px;
-    width: calc(100% - 34px);
-    height: calc(100% - 34px);
-    border: 5px solid #64a8c1;
-    border-radius: 24%;
-    background: transparent;
-    z-index: 2;
-}
-
-/* Cytoplasm */
-
-.cytoplasm-tag {
-    top: 46%;
-    left: 5%;
-    padding: 7px 12px;
-    border-radius: 20px;
-    background: #579d83;
-    border: 2px solid #b4f2d2;
-    font-size: 11px;
-}
-
-/* Central vacuole */
-
-.vacuole {
-    top: 24%;
-    left: 43%;
-    width: 39%;
-    height: 57%;
-    border-radius: 40% 45% 42% 38%;
-    border: 5px solid #70b9e0;
-    background: linear-gradient(135deg, #b5eaff, #5eadd9);
-    color: #215b83;
-    box-shadow: inset -10px -12px 25px #3689bd55;
-    font-size: clamp(10px, 1.5vw, 17px);
-    z-index: 2;
-}
-
-/* Nucleus */
-
-.nucleus {
-    top: 32%;
-    left: 13%;
-    width: 20%;
-    height: 29%;
-    border-radius: 48%;
-    border: 5px solid #7554b5;
-    background: radial-gradient(circle at 35% 30%, #d4b4ff, #855bd0 70%);
-    box-shadow: inset -10px -10px 20px #42247788;
-    font-size: clamp(10px, 1.4vw, 16px);
-}
-
-/* Nucleolus */
-
-.nucleolus {
-    top: 40%;
-    left: 20%;
-    width: 7%;
-    height: 12%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffb0d5, #bd397f);
-    border: 3px solid #8f2865;
-    z-index: 5;
-}
-
-/* Rough ER */
-
-.rough-er {
-    top: 17%;
-    left: 11%;
-    width: 29%;
-    height: 12%;
-    border: 3px solid #e6a04e;
-    border-radius: 45%;
-    background: repeating-linear-gradient(
-        0deg,
-        #e7a85d,
-        #e7a85d 5px,
-        #9b653d 7px,
-        #9b653d 9px
-    );
-    transform: rotate(-12deg);
-    font-size: 11px;
-}
-
-/* Smooth ER */
-
-.smooth-er {
-    top: 62%;
-    left: 9%;
-    width: 29%;
-    height: 12%;
-    border: 3px solid #e3bd65;
-    border-radius: 50%;
-    background: repeating-linear-gradient(
-        0deg,
-        #f3d47c,
-        #f3d47c 7px,
-        #bd9148 9px,
-        #bd9148 11px
-    );
-    transform: rotate(12deg);
-    font-size: 11px;
-}
-
-/* Golgi apparatus */
-
-.golgi {
-    top: 78%;
-    left: 15%;
-    width: 20%;
-    height: 11%;
-    border: none;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent 0 5px,
-        #e58cbd 6px 10px
-    );
-    border-radius: 50%;
-    filter: drop-shadow(0 0 3px #9c4b85);
-    color: #73335d;
-    font-size: 11px;
-}
-
-/* Mitochondria */
-
-.mitochondrion {
-    width: 15%;
-    height: 9%;
-    border: 4px solid #d66e40;
-    border-radius: 50%;
-    background: repeating-linear-gradient(
-        90deg,
-        #ffbd73 0 7px,
-        #b95a38 8px 11px
-    );
-    color: #713d28;
-    font-size: 12px;
-}
-
-.mito-one {
-    top: 9%;
-    left: 43%;
-    transform: rotate(-20deg);
-}
-
-.mito-two {
-    top: 77%;
-    left: 69%;
-    transform: rotate(25deg);
-}
-
-/* Chloroplasts */
-
-.chloroplast {
-    width: 16%;
-    height: 10%;
-    border: 4px solid #398c4d;
-    border-radius: 50%;
-    background: repeating-linear-gradient(
-        0deg,
-        #8cda83 0 5px,
-        #398c4d 6px 9px
-    );
-    color: #235f35;
-    font-size: 12px;
-}
-
-.chloro-one {
-    top: 12%;
-    left: 72%;
-    transform: rotate(20deg);
-}
-
-.chloro-two {
-    top: 81%;
-    left: 43%;
-    transform: rotate(-15deg);
-}
-
-/* Ribosomes */
-
-.ribosomes {
-    width: 11px;
-    height: 11px;
-    padding: 0;
-    border: 2px solid #fff0a0;
-    border-radius: 50%;
-    background: #c38b34;
-    box-shadow: 0 0 5px #8e5b21;
-}
-
-.ribo-one { top: 33%; left: 37%; }
-.ribo-two { top: 58%; left: 38%; }
-.ribo-three { top: 70%; left: 57%; }
-
-/* Vesicles */
-
-.vesicle {
-    width: 27px;
-    height: 27px;
-    border: 3px solid #d9a5ef;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #fff, #bd80d7);
-}
-
-.vesicle-one { top: 30%; left: 84%; }
-.vesicle-two { top: 69%; left: 84%; }
-
-/* Lysosomes */
-
-.lysosome {
-    width: 29px;
-    height: 29px;
-    border: 3px solid #c58a35;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffdc77, #d68c31);
-}
-
-.lysosome-one { top: 42%; left: 85%; }
-.lysosome-two { top: 58%; left: 9%; }
-
-/* Information panel */
-
-.organelle-info {
-    width: 100%;
-    max-width: 750px;
-    padding: 25px;
-    border-radius: 20px;
-    background: #24364b;
-    border: 1px solid #52728c;
-    color: white;
-    text-align: left;
-    box-sizing: border-box;
-    min-height: 145px;
-    box-shadow: 0 10px 25px #0004;
-}
-
-.info-eyebrow {
-    color: #8bd8c7;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 3px;
-}
-
-.organelle-info h2 {
-    font-family: 'Titan One', cursive;
-    margin: 8px 0;
-    color: #a6f0d6;
-}
-
-.organelle-info p:last-child {
-    line-height: 1.7;
-    color: #dce9f3;
-}
-
-/* Small screens */
-
-@media (max-width: 600px) {
-    .cell-diagram {
-        aspect-ratio: 1.1;
-    }
-
-    .cell-wall {
-        border-width: 10px;
-    }
-
-    .cell-membrane {
-        inset: 10px;
-        width: calc(100% - 20px);
-        height: calc(100% - 20px);
-    }
-
-    .organelle-info {
-        padding: 18px;
-    }
-}
+    // Update information panel
+    organelleName.textContent = info.name;
+    organelleDescription.textContent = info.description;
+});
