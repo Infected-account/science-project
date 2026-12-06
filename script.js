@@ -1,185 +1,87 @@
 
-const organelles = {
+const organs = {
   nucleus: {
-    number: "01",
-    title: "The Nucleus",
-    icon: "♜",
-    analogy: "The Royal Palace",
-    fn: "The nucleus stores most of the cell's DNA and controls many of its activities by regulating gene expression.",
-    fact: "DNA contains instructions used to build proteins and guide cell activities."
+    name: "The Royal Castle",
+    description: "The nucleus is the kingdom's command center. It stores DNA, the instructions that direct cellular activities."
   },
-
   nucleolus: {
-    number: "02",
-    title: "The Nucleolus",
-    icon: "●",
-    analogy: "The Royal Council Chamber",
-    fn: "The nucleolus makes ribosomal RNA and assembles ribosome subunits inside the nucleus.",
-    fact: "Ribosomes help build proteins."
+    name: "The Royal Advisor",
+    description: "The nucleolus produces ribosomal components. It helps prepare the kingdom's protein-making machinery."
   },
-
   mitochondria: {
-    number: "03",
-    title: "Mitochondria",
-    icon: "ϟ",
-    analogy: "The Kingdom's Power Station",
-    fn: "Mitochondria perform cellular respiration, converting energy from food into ATP that the cell can use.",
-    fact: "Plant cells have mitochondria too!"
+    name: "The Crimson Foundry",
+    description: "Mitochondria produce most of the usable ATP energy that powers cellular activities."
   },
-
   golgi: {
-    number: "04",
-    title: "Golgi Apparatus",
-    icon: "▤",
-    analogy: "The Royal Post Office",
-    fn: "The Golgi apparatus modifies, sorts, and packages proteins and lipids for transport.",
-    fact: "It sends materials to different locations inside or outside the cell."
+    name: "The Grand Postal Hall",
+    description: "The Golgi apparatus modifies, sorts, and packages proteins and lipids for delivery."
   },
-
-  "rough-er": {
-    number: "05",
-    title: "Rough Endoplasmic Reticulum",
-    icon: "⚒",
-    analogy: "The Royal Workshops",
-    fn: "The rough ER has ribosomes attached to it and helps make, fold, and transport proteins.",
-    fact: "Its surface looks rough because of the attached ribosomes."
+  roughER: {
+    name: "The Royal Workshops",
+    description: "The rough endoplasmic reticulum has ribosomes attached and helps make and process proteins."
   },
-
-  "smooth-er": {
-    number: "06",
-    title: "Smooth Endoplasmic Reticulum",
-    icon: "⚗",
-    analogy: "The Royal Alchemy Hall",
-    fn: "The smooth ER makes lipids, helps process carbohydrates, and helps detoxify certain substances.",
-    fact: "It has no ribosomes attached to its surface."
+  smoothER: {
+    name: "The Alchemy Hall",
+    description: "The smooth endoplasmic reticulum makes lipids and helps with detoxification and calcium storage."
   },
-
   ribosomes: {
-    number: "07",
-    title: "Ribosomes",
-    icon: "✣",
-    analogy: "The Royal Craftsmen",
-    fn: "Ribosomes assemble amino acids into proteins using instructions carried by messenger RNA.",
-    fact: "They can float freely or attach to the rough ER."
+    name: "The Royal Artisans",
+    description: "Ribosomes assemble amino acids into proteins using instructions carried by messenger RNA."
   },
-
-  vesicles: {
-    number: "08",
-    title: "Vesicles",
-    icon: "◇",
-    analogy: "The Royal Messengers",
-    fn: "Vesicles are small membrane-bound sacs that transport and store materials throughout the cell.",
-    fact: "They help transport materials between organelles."
-  },
-
-  lysosomes: {
-    number: "09",
-    title: "Lysosomes",
-    icon: "♧",
-    analogy: "The Royal Cleanup Guild",
-    fn: "Lysosomes contain digestive enzymes that break down waste and worn-out cell parts.",
-    fact: "Plant cells often use lytic vacuoles for many similar digestive jobs."
-  },
-
   chloroplasts: {
-    number: "10",
-    title: "Chloroplasts",
-    icon: "☼",
-    analogy: "The Royal Solar Gardens",
-    fn: "Chloroplasts capture sunlight and use it for photosynthesis, producing sugars from carbon dioxide and water.",
-    fact: "Chlorophyll is the green pigment that absorbs light."
+    name: "The Verdant Sun Temple",
+    description: "Chloroplasts capture sunlight and use it in photosynthesis to help produce sugars."
   },
-
   vacuole: {
-    number: "11",
-    title: "Central Vacuole",
-    icon: "♜",
-    analogy: "The Great Royal Reservoir",
-    fn: "The large central vacuole stores water and other materials and helps maintain turgor pressure.",
-    fact: "Turgor pressure helps keep plant tissues firm."
+    name: "The Royal Treasury",
+    description: "The large central vacuole stores water and other materials and helps maintain pressure inside the plant cell."
+  },
+  lysosomes: {
+    name: "The Royal Purifiers",
+    description: "Lysosomes digest and recycle materials. Plant cells also use lytic vacuoles for many similar functions."
+  },
+  vesicles: {
+    name: "The Royal Couriers",
+    description: "Vesicles transport materials between organelles and to the cell membrane."
   }
 };
 
-const extra = {
-  wall: {
-    number: "12",
-    title: "Cell Wall",
-    icon: "▥",
-    analogy: "The Outer Fortress",
-    fn: "The cell wall is a sturdy outer layer made mainly of cellulose in plants. It provides support, protection, and shape.",
-    fact: "It is outside the cell membrane."
-  },
+const title = document.getElementById("organ-title");
+const description = document.getElementById("organ-description");
+const nextButton = document.getElementById("next-entry");
 
-  membrane: {
-    number: "13",
-    title: "Cell Membrane",
-    icon: "⚑",
-    analogy: "The Guarded Royal Gate",
-    fn: "The cell membrane is selectively permeable and controls which substances enter and leave the cell.",
-    fact: "Both plant and animal cells have cell membranes."
-  },
+const keys = Object.keys(organs);
+let currentIndex = 0;
 
-  cytoplasm: {
-    number: "14",
-    title: "Cytoplasm",
-    icon: "✧",
-    analogy: "The Kingdom's Interior",
-    fn: "Cytoplasm includes the cytosol and the structures suspended within it, excluding the nucleus. Many reactions happen in the cytosol.",
-    fact: "The cytosol is mostly water."
-  }
-};
+function showOrgan(key) {
+  const organ = organs[key];
+  if (!organ) return;
 
-const allEntries = {...organelles, ...extra};
+  currentIndex = keys.indexOf(key);
+  title.textContent = organ.name;
+  description.textContent = organ.description;
 
-const places = document.querySelectorAll(".place");
-
-function showEntry(key) {
-  const data = allEntries[key];
-
-  if (!data) return;
-
-  document.getElementById("entry-number").textContent =
-    "NO. " + data.number;
-
-  document.getElementById("entry-icon").textContent =
-    data.icon;
-
-  document.getElementById("entry-title").textContent =
-    data.title;
-
-  document.getElementById("entry-analogy").textContent =
-    data.analogy;
-
-  document.getElementById("entry-function").textContent =
-    data.fn;
-
-  document.getElementById("entry-fact").textContent =
-    data.fact;
-
-  places.forEach(place => {
-    place.classList.toggle(
-      "active",
-      place.dataset.organelle === key
+  document.querySelectorAll(".place").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.organ === key
     );
   });
 }
 
-places.forEach(place => {
-  place.addEventListener("click", () => {
-    showEntry(place.dataset.organelle);
+document.querySelectorAll(".place").forEach(button => {
+  button.addEventListener("click", () => {
+    showOrgan(button.dataset.organ);
   });
 });
 
-// Cycle through archive entries.
-
-const keys = Object.keys(organelles);
-let currentIndex = 0;
-
-document.getElementById("next-entry").addEventListener("click", () => {
+nextButton.addEventListener("click", () => {
   currentIndex = (currentIndex + 1) % keys.length;
-  showEntry(keys[currentIndex]);
+  showOrgan(keys[currentIndex]);
 });
 
-// Show the nucleus when the website first loads.
-
-showEntry("nucleus");
+document.getElementById("enter-kingdom").addEventListener("click", () => {
+  document.getElementById("archives").scrollIntoView({
+    behavior: "smooth"
+  });
+});
