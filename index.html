@@ -2,179 +2,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>The Cell Kitchen</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Titan+One&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kingdom of Eukaryota</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- OPENING SCREEN -->
-    <div id="opening">
-        <button id="startButton">START!</button>
+<header class="topbar">
+  <div class="brand">
+    <span>✦</span>
+    <div>
+      <strong>KINGDOM OF EUKARYOTA</strong>
+      <small>THE ROYAL CELL ARCHIVE</small>
     </div>
+  </div>
 
-    <!-- PANCAKE ANIMATION -->
-    <canvas id="animationCanvas"></canvas>
+  <nav>
+    <a href="#kingdom">The Kingdom</a>
+    <a href="#archives">Royal Archives</a>
+    <a href="#field-guide">Field Guide</a>
+  </nav>
+</header>
 
-    <!-- SLIDE 1 -->
-    <main id="introPanel">
-        <section class="intro-content">
-            <p class="eyebrow">A delicious biology adventure</p>
-            <h1>Welcome to the Cell Kitchen!</h1>
+<main>
 
-            <p>
-                What if a eukaryotic cell worked like a kitchen?
-                Every structure has a job, and every job helps keep
-                the whole system running.
-            </p>
+<section class="hero" id="kingdom">
+  <div class="hero-copy">
+    <p class="eyebrow">A STUDY OF THE LIVING REALM</p>
 
-            <button id="exploreButton">Let's Explore!</button>
-        </section>
-    </main>
+    <h1>Welcome to the<br>
+      <em>Kingdom</em> of Eukaryota
+    </h1>
 
-    <!-- SLIDE 2 -->
-    <section id="cellSlide" class="slide">
+    <p>
+      Beyond the fortress walls lies a living kingdom.
+      Every chamber, workshop, and royal institution
+      has a purpose.
+    </p>
 
-        <div class="slide-content">
+    <a class="primary-button" href="#archives">
+      ENTER THE KINGDOM ↗
+    </a>
 
-            <p class="eyebrow">THE WORLD INSIDE YOU</p>
+    <p class="footnote">
+      BIOLOGY FIELD GUIDE · PLANT EUKARYOTIC CELL
+    </p>
+  </div>
 
-            <h1>Inside the Cell Kitchen</h1>
-
-            <p class="description">
-                A eukaryotic cell is a cell that contains a nucleus
-                and specialized structures called organelles.
-                Each organelle performs a specific job to keep
-                the cell functioning.
-            </p>
-
-           
-
-<div class="cell-exhibit">
-
-    <div class="cell-diagram" id="cellDiagram">
-
-        <!-- Cell boundary -->
-        <button class="organelle cell-wall" data-key="cellWall" aria-label="Cell wall"></button>
-        <button class="organelle cell-membrane" data-key="membrane" aria-label="Cell membrane"></button>
-
-        <!-- Cytoplasm -->
-        <button class="organelle cytoplasm-tag" data-key="cytoplasm">CYTOPLASM</button>
-
-        <!-- Central vacuole -->
-        <button class="organelle vacuole" data-key="vacuole">
-            <span> LARGE CENTRAL<br>VACUOLE</span>
-        </button>
-
-        <!-- Nucleus -->
-        <button class="organelle nucleus" data-key="nucleus">
-            <span>NUCLEUS</span>
-        </button>
-
-        <button class="organelle nucleolus" data-key="nucleolus" aria-label="Nucleolus"></button>
-
-        <!-- Endoplasmic reticulum -->
-        <button class="organelle rough-er" data-key="roughER">
-            <span>ROUGH ER</span>
-        </button>
-
-        <button class="organelle smooth-er" data-key="smoothER">
-            <span>SMOOTH ER</span>
-        </button>
-
-        <!-- Golgi -->
-        <button class="organelle golgi" data-key="golgi">
-            <span>GOLGI</span>
-        </button>
-
-        <!-- Mitochondria -->
-        <button class="organelle mitochondrion mito-one" data-key="mitochondria">
-            <span>〰〰〰</span>
-        </button>
-
-        <button class="organelle mitochondrion mito-two" data-key="mitochondria">
-            <span>〰〰〰</span>
-        </button>
-
-        <!-- Chloroplasts -->
-        <button class="organelle chloroplast chloro-one" data-key="chloroplasts">
-            <span>≋ ≋ ≋</span>
-        </button>
-
-        <button class="organelle chloroplast chloro-two" data-key="chloroplasts">
-            <span>≋ ≋ ≋</span>
-        </button>
-
-        <!-- Ribosomes -->
-        <button class="organelle ribosomes ribo-one" data-key="ribosomes" aria-label="Ribosomes"></button>
-        <button class="organelle ribosomes ribo-two" data-key="ribosomes" aria-label="Ribosomes"></button>
-        <button class="organelle ribosomes ribo-three" data-key="ribosomes" aria-label="Ribosomes"></button>
-
-        <!-- Vesicles -->
-        <button class="organelle vesicle vesicle-one" data-key="vesicles" aria-label="Vesicle"></button>
-        <button class="organelle vesicle vesicle-two" data-key="vesicles" aria-label="Vesicle"></button>
-
-        <!-- Lysosomes -->
-        <button class="organelle lysosome lysosome-one" data-key="lysosomes" aria-label="Lysosome"></button>
-        <button class="organelle lysosome lysosome-two" data-key="lysosomes" aria-label="Lysosome"></button>
-
+  <div class="castle">
+    <div class="moon"></div>
+    <div class="tower left"></div>
+    <div class="tower right"></div>
+    <div class="main-castle">
+      <div class="window"></div>
+      <div class="door"></div>
     </div>
-
-    <!-- Information panel -->
-    <div class="organelle-info" id="organelleInfo">
-        <p class="info-eyebrow">INTERACTIVE CELL MODEL</p>
-        <h2 id="organelleName">Explore the cell!</h2>
-        <p id="organelleDescription">
-            Click any structure in the diagram to discover what it does.
-        </p>
+    <div class="castle-caption">
+      ONE REALM. MANY PARTS. ONE PURPOSE.
     </div>
+  </div>
+</section>
 
-</div>
+<section class="decree">
+  ✦ ROYAL DECREE ✦
+  <p>
+    This kingdom represents a plant cell.
+    Its walls, solar gardens, and great water reserve
+    help distinguish it from an animal cell.
+  </p>
+</section>
 
+<section class="archives" id="archives">
 
+  <div class="section-heading">
+    <p class="eyebrow">THE GRAND ATLAS · VOL. I</p>
+    <h2>Explore the <em>Living Realm</em></h2>
+    <p>Select a location to discover its biological purpose.</p>
+  </div>
 
-                <div class="cell-labels">
-                    <div class="cell-label" style="--delay: 0.2s">
-                        <span>01</span>
-                        The Nucleus
-                    </div>
+  <div class="kingdom-layout">
 
-                    <div class="cell-label" style="--delay: 0.7s">
-                        <span>02</span>
-                        Mitochondria
-                    </div>
+    <div class="map">
+      <h3>✦ THE ROYAL DOMAIN ✦</h3>
 
-                    <div class="cell-label" style="--delay: 1.2s">
-                        <span>03</span>
-                        Ribosomes
-                    </div>
+      <div class="cell-wall">
+        <div class="cell-membrane">
 
-                    <div class="cell-label" style="--delay: 1.7s">
-                        <span>04</span>
-                        Golgi Apparatus
-                    </div>
-                </div>
+          <button class="place nucleus" data-organelle="nucleus">
+            ♜<small>PALACE</small>
+          </button>
 
-            </div>
+          <button class="place nucleolus" data-organelle="nucleolus">
+            ●<small>COUNCIL</small>
+          </button>
 
-            <div class="kitchen-note">
-                <h2>Think of it as a kitchen!</h2>
-                <p>
-                    Every station has a purpose, and they all work
-                    together to keep things running.
-                </p>
-            </div>
+          <button class="place mitochondria" data-organelle="mitochondria">
+            ϟ<small>POWER</small>
+          </button>
+
+          <button class="place golgi" data-organelle="golgi">
+            ▤<small>POST OFFICE</small>
+          </button>
+
+          <button class="place rough-er" data-organelle="rough-er">
+            ⚒<small>WORKSHOPS</small>
+          </button>
+
+          <button class="place smooth-er" data-organelle="smooth-er">
+            ⚗<small>ALCHEMY</small>
+          </button>
+
+          <button class="place ribosomes" data-organelle="ribosomes">
+            ✣<small>CRAFTSMEN</small>
+          </button>
+
+          <button class="place vesicles" data-organelle="vesicles">
+            ◇<small>MESSENGERS</small>
+          </button>
+
+          <button class="place lysosomes" data-organelle="lysosomes">
+            ♧<small>CLEANUP</small>
+          </button>
+
+          <button class="place chloroplasts" data-organelle="chloroplasts">
+            ☼<small>SOLAR GARDENS</small>
+          </button>
+
+          <button class="place vacuole" data-organelle="vacuole">
+            ♜<small>RESERVOIR</small>
+          </button>
 
         </div>
+      </div>
 
-    </section>
+      <p class="map-caption">
+        THE FORTRESS OF LIFE
+      </p>
+    </div>
 
-    <script src="script.js"></script>
+    <aside class="archive-card">
+      <p class="eyebrow">ROYAL ARCHIVE ENTRY</p>
 
+      <div id="entry-icon">✦</div>
+
+      <small id="entry-number">NO. 00</small>
+
+      <h2 id="entry-title">The Kingdom Awaits</h2>
+
+      <p id="entry-analogy">
+        Select a building on the royal map.
+      </p>
+
+      <hr>
+
+      <h3>BIOLOGICAL FUNCTION</h3>
+
+      <p id="entry-function">
+        Every organelle has a specialized responsibility.
+      </p>
+
+      <div class="fact-box">
+        <strong>FIELD NOTE:</strong>
+        <p id="entry-fact">
+          Plant cells contain several structures
+          that animal cells do not.
+        </p>
+      </div>
+
+      <button id="next-entry">
+        NEXT ARCHIVE ENTRY →
+      </button>
+    </aside>
+
+  </div>
+</section>
+
+<section class="field-guide" id="field-guide">
+  <p class="eyebrow">THE ROYAL FIELD GUIDE</p>
+  <h2>Beyond the <em>Castle Walls</em></h2>
+
+  <div class="guide-grid">
+
+    <article>
+      <span>01 · DEFENSE</span>
+      <h3>Cell Wall</h3>
+      <p>
+        The outer fortification. Provides structural
+        support and protection.
+      </p>
+    </article>
+
+    <article>
+      <span>02 · CONTROL</span>
+      <h3>Cell Membrane</h3>
+      <p>
+        The guarded entrance. Controls what enters
+        and leaves the cell.
+      </p>
+    </article>
+
+    <article>
+      <span>03 · ENVIRONMENT</span>
+      <h3>Cytoplasm</h3>
+      <p>
+        The kingdom's interior. Holds organelles
+        and supports many chemical reactions.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section class="ending">
+  <p class="eyebrow">THE ROYAL LESSON</p>
+  <h2>A kingdom thrives when<br>
+    <em>every part serves its purpose.</em>
+  </h2>
+  <p>
+    Cells function through cooperation between
+    their specialized structures.
+  </p>
+  <a href="#kingdom">RETURN TO THE ROYAL GATES ↑</a>
+</section>
+
+</main>
+
+<footer>
+  ✦ KINGDOM OF EUKARYOTA ✦
+  <small>A STUDENT SCIENCE PROJECT</small>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
