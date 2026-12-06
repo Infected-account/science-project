@@ -1,428 +1,565 @@
 
-const canvas = document.getElementById("animationCanvas");
-const ctx = canvas.getContext("2d");
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
 
-const opening = document.getElementById("opening");
-const startButton = document.getElementById("startButton");
-
-let W, H;
-let running = false;
-let startTime = 0;
-let lastTime = 0;
-
-let droplets = [];
-let splashSize = 0;
-let impactStarted = false;
-
-function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+:root {
+  --black: #160f13;
+  --panel: #291b22;
+  --red: #812b3e;
+  --gold: #c5a66b;
+  --cream: #e8dcc6;
+  --muted: #b7a995;
 }
 
-window.addEventListener("resize", resize);
-resize();
-
-// PANCAKE DRAWING
-function drawPancake(x, y, flip, bounce = 0) {
-    ctx.save();
-
-    ctx.translate(x, y + bounce);
-
-    // Actual coin-flip perspective
-    const squash = Math.cos(flip);
-    ctx.scale(1, Math.max(0.035, Math.abs(squash)));
-
-    // Front and back of pancake
-    const backFacing = squash < 0;
-
-    ctx.fillStyle = backFacing ? "#C77A30" : "#A85D20";
-    ctx.beginPath();
-    ctx.ellipse(0, 8, 115, 43, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = backFacing ? "#E5A64D" : "#F7C267";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 115, 43, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = "#B96B29";
-    ctx.lineWidth = 5;
-    ctx.stroke();
-
-    if (!backFacing) {
-        // Butter
-        ctx.fillStyle = "#FFF0A3";
-        ctx.beginPath();
-        ctx.roundRect(-22, -19, 45, 25, 7);
-        ctx.fill();
-
-        // Syrup puddle
-        ctx.fillStyle = "#9C4B19";
-        ctx.beginPath();
-        ctx.ellipse(58, -7, 27, 12, 0.2, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    ctx.restore();
+* {
+  box-sizing: border-box;
 }
 
-// CREATE SYRUP DROPLETS
-function createDroplets() {
-    droplets = [];
-
-    for (let i = 0; i < 75; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 200 + Math.random() * 750;
-
-        droplets.push({
-            x: W / 2,
-            y: H / 2,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            radius: 4 + Math.random() * 13,
-            life: 2 + Math.random(),
-        });
-    }
+html {
+  scroll-behavior: smooth;
 }
 
-// UPDATE DROPLETS WITH GRAVITY
-function updateDroplets(dt) {
-    for (const d of droplets) {
-        d.vx *= Math.pow(0.985, dt * 60);
-        d.vy += 850 * dt;
-
-        d.x += d.vx * dt;
-        d.y += d.vy * dt;
-
-        d.life -= dt;
-    }
-
-    droplets = droplets.filter(d => d.life > 0);
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Crimson Text', serif;
+  font-size: 18px;
 }
 
-// DRAW DROPLETS
-function drawDroplets() {
-    for (const d of droplets) {
-        ctx.fillStyle = "#B95E16";
-
-        ctx.beginPath();
-        ctx.ellipse(
-            d.x,
-            d.y,
-            d.radius,
-            d.radius * 0.8,
-            0,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
-    }
+.topbar {
+  min-height: 80px;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #80603d66;
+  background: #100b0e;
 }
 
-// DRAW CARTOON SYRUP
-function drawSyrup(radius) {
-    if (radius <= 0) return;
-
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-
-    ctx.beginPath();
-
-    const points = 120;
-
-    for (let i = 0; i <= points; i++) {
-        const a = i / points * Math.PI * 2;
-
-        const variation =
-            1 +
-            Math.sin(a * 7) * 0.13 +
-            Math.sin(a * 13) * 0.07;
-
-        const r = radius * variation;
-
-        const x = Math.cos(a) * r;
-        const y = Math.sin(a) * r;
-
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-    }
-
-    ctx.closePath();
-
-    ctx.fillStyle = "#F6A623";
-    ctx.fill();
-
-    ctx.strokeStyle = "#B96A18";
-    ctx.lineWidth = 8;
-    ctx.stroke();
-
-    // Glossy highlight
-    ctx.globalAlpha = 0.25;
-    ctx.fillStyle = "#FFF0A3";
-    ctx.beginPath();
-    ctx.ellipse(-radius * 0.25, -radius * 0.3,
-        radius * 0.22, radius * 0.055,
-        -0.4, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-// MAIN ANIMATION
-function animate(now) {
-    if (!running) return;
-
-    const elapsed = (now - startTime) / 1000;
-    const dt = Math.min((now - lastTime) / 1000, 0.033);
-
-    lastTime = now;
-
-    ctx.clearRect(0, 0, W, H);
-
-    // TIMING
-    const flipDuration = 1.6;
-    const impactTime = 1.6;
-    const slideTime = 4.2;
-    const finishTime = 6.5;
-
-    // PANCAKE FLIP
-    const progress = Math.min(elapsed / flipDuration, 1);
-
-    const flip = progress * Math.PI * 4;
-
-    const arc = Math.sin(progress * Math.PI);
-
-    const pancakeY =
-        H + 150 -
-        progress * (H + 150 - H / 2) -
-        arc * H * 0.32;
-
-    // BOUNCE
-    let bounce = 0;
-
-    if (elapsed > impactTime) {
-        const t = elapsed - impactTime;
-        bounce = Math.sin(t * 13) * Math.exp(-t * 5) * 18;
-    }
-
-    // IMPACT
-    if (elapsed >= impactTime && !impactStarted) {
-        impactStarted = true;
-        createDroplets();
-    }
-
-    // SYRUP EXPANSION
-    if (elapsed >= impactTime) {
-        const t = Math.min((elapsed - impactTime) / 0.8, 1);
-        const eased = 1 - Math.pow(1 - t, 4);
-
-        splashSize = eased * Math.max(W, H) * 0.65;
-    }
-
-    // DROPLET PHYSICS
-    if (elapsed >= impactTime && elapsed < slideTime) {
-        updateDroplets(dt);
-    }
-
-    // EVERYTHING SLIDES DOWN TOGETHER
-    let slide = 0;
-
-    if (elapsed > slideTime) {
-        const t = Math.min(
-            (elapsed - slideTime) / (finishTime - slideTime),
-            1
-        );
-
-        slide = t * t * (3 - 2 * t) * H * 1.3;
-    }
-
-    ctx.save();
-    ctx.translate(0, slide);
-
-    // SYRUP
-    drawSyrup(splashSize);
-    drawDroplets();
-
-    // PANCAKE
-    if (elapsed < impactTime) {
-        drawPancake(
-            W / 2,
-            pancakeY,
-            flip
-        );
-    } else {
-        drawPancake(
-            W / 2,
-            H / 2,
-            0,
-            bounce
-        );
-    }
-
-    ctx.restore();
-
-    // FINISH
-    if (elapsed >= finishTime) {
-        running = false;
-
-        canvas.style.display = "none";
-        opening.remove();
-
-        document.body.classList.add("revealed");
-        return;
-    }
-
-    requestAnimationFrame(animate);
+.brand span {
+  color: var(--gold);
+  font-size: 30px;
 }
 
-// START
-startButton.addEventListener("click", () => {
-    if (running) return;
+.brand small {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+}
 
-    running = true;
-    impactStarted = false;
-    droplets = [];
-    splashSize = 0;
+nav {
+  display: flex;
+  gap: 25px;
+}
 
-    opening.classList.add("started");
-    canvas.style.display = "block";
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font: 10px 'Cinzel', serif;
+}
 
-    startTime = performance.now();
-    lastTime = startTime;
+nav a:hover {
+  color: var(--gold);
+}
 
-    requestAnimationFrame(animate);
-});
+.hero {
+  min-height: 570px;
+  padding: 70px 9%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  background: radial-gradient(
+    ellipse at 80% 50%,
+    #49232e,
+    #21151b 50%,
+    #160f13
+  );
+}
 
+.eyebrow {
+  color: var(--gold);
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 3px;
+}
 
+h1, h2 {
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+}
 
-// ==========================
-// SLIDE 2 TRANSITION
-// ==========================
+.hero h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.2;
+}
 
-const exploreButton = document.getElementById("exploreButton");
-const cellSlide = document.getElementById("cellSlide");
-const introPanel = document.getElementById("introPanel");
+em {
+  color: var(--gold);
+  font-family: 'Crimson Text', serif;
+}
 
-exploreButton.addEventListener("click", () => {
-    introPanel.style.display = "none";
+.hero-copy > p:not(.eyebrow):not(.footnote) {
+  max-width: 470px;
+  color: #c9bba7;
+  font-size: 21px;
+}
 
-    cellSlide.style.display = "block";
+.primary-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 22px;
+  background: var(--red);
+  border: 1px solid #b45a67;
+  color: white;
+  text-decoration: none;
+  font: 11px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
 
-    requestAnimationFrame(() => {
-        cellSlide.classList.add("visible");
-    });
+.primary-button:hover {
+  background: #a13c50;
+}
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
+.footnote {
+  margin-top: 35px;
+  color: #958474;
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
 
+/* CASTLE */
 
-// ==============================
-// INTERACTIVE ORGANELLE EXHIBIT
-// ==============================
+.castle {
+  height: 350px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  filter: drop-shadow(0 15px 20px #0009);
+}
 
-const cellDiagram = document.getElementById("cellDiagram");
-const organelleName = document.getElementById("organelleName");
-const organelleDescription = document.getElementById("organelleDescription");
+.moon {
+  position: absolute;
+  right: 18%;
+  top: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #d0b98f;
+  box-shadow: 0 0 70px #d0b98f66;
+}
 
-const organelleData = {
-    cellWall: {
-        name: "Cell Wall",
-        description: "A rigid outer layer that supports and protects plant cells. In our kitchen analogy, it is the sturdy building surrounding the kitchen."
-    },
+.main-castle {
+  position: absolute;
+  bottom: 0;
+  width: 180px;
+  height: 220px;
+  background: linear-gradient(90deg, #33242b, #59414a, #2b1d24);
+  border: 2px solid #80616a;
+}
 
-    membrane: {
-        name: "Cell Membrane",
-        description: "Controls what enters and leaves the cell. Think of it as the kitchen's security checkpoint."
-    },
+.main-castle::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: -12px;
+  border-left: 102px solid transparent;
+  border-right: 102px solid transparent;
+  border-bottom: 82px solid #1b1117;
+}
 
-    cytoplasm: {
-        name: "Cytoplasm",
-        description: "The jelly-like material filling the cell, where many important chemical reactions happen. It is the workspace inside the kitchen."
-    },
+.window {
+  position: absolute;
+  top: 45px;
+  left: 70px;
+  width: 40px;
+  height: 55px;
+  border-radius: 25px 25px 0 0;
+  background: #d0a35c;
+  box-shadow: 0 0 25px #d0a35c;
+}
 
-    nucleus: {
-        name: "Nucleus",
-        description: "Contains most of the cell's DNA and directs many cell activities. It is like the kitchen's management office."
-    },
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 60px;
+  width: 60px;
+  height: 85px;
+  border: 3px solid #8e6a53;
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  background: #100b0e;
+}
 
-    nucleolus: {
-        name: "Nucleolus",
-        description: "A region inside the nucleus where ribosome components are made. It is like a station that prepares important kitchen equipment."
-    },
+.tower {
+  position: absolute;
+  bottom: 0;
+  width: 90px;
+  height: 260px;
+  background: linear-gradient(90deg, #281a21, #61444c, #2b1d24);
+  border: 2px solid #80616a;
+}
 
-    ribosomes: {
-        name: "Ribosomes",
-        description: "Build proteins by joining amino acids together. They are the kitchen's cooks, assembling the cell's products."
-    },
+.tower::before {
+  content: "";
+  position: absolute;
+  top: -65px;
+  left: -10px;
+  border-left: 55px solid transparent;
+  border-right: 55px solid transparent;
+  border-bottom: 67px solid #1b1117;
+}
 
-    roughER: {
-        name: "Rough Endoplasmic Reticulum",
-        description: "A membrane network covered in ribosomes. It helps make and process proteins, then moves them along for delivery."
-    },
+.tower.left {
+  left: 5%;
+}
 
-    smoothER: {
-        name: "Smooth Endoplasmic Reticulum",
-        description: "Makes lipids and helps with detoxification and calcium storage. Think of it as a specialized preparation station."
-    },
+.tower.right {
+  right: 5%;
+}
 
-    golgi: {
-        name: "Golgi Apparatus",
-        description: "Modifies, sorts, and packages proteins and lipids for transport. It works like the kitchen's packaging and shipping department."
-    },
+.castle-caption {
+  position: absolute;
+  bottom: -28px;
+  color: var(--gold);
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
 
-    mitochondria: {
-        name: "Mitochondria",
-        description: "Produce much of the usable energy that powers the cell. They're the kitchen's power supply."
-    },
+/* ROYAL DECREE */
 
-    vesicles: {
-        name: "Vesicles",
-        description: "Small membrane-bound sacs that transport or store materials. They're the delivery containers moving supplies around."
-    },
+.decree {
+  padding: 30px 10%;
+  text-align: center;
+  background: #281a22;
+  border-block: 1px solid #80603d66;
+  color: var(--gold);
+  font: 12px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
 
-    lysosomes: {
-        name: "Lysosomes",
-        description: "Contain enzymes that break down waste and worn-out cell parts. They're the kitchen's cleanup and recycling crew."
-    },
+.decree p {
+  color: var(--cream);
+  font: 18px 'Crimson Text', serif;
+  letter-spacing: 0;
+}
 
-    chloroplasts: {
-        name: "Chloroplasts",
-        description: "Capture light energy and use it in photosynthesis to help make sugars. They're the kitchen's solar-powered food production station."
-    },
+/* ARCHIVES */
 
-    vacuole: {
-        name: "Large Central Vacuole",
-        description: "Stores water and other materials. In plant cells, it helps maintain pressure that keeps the cell firm. Think of it as a huge storage tank."
-    }
-};
+.archives, .field-guide {
+  padding: 85px 8%;
+}
 
-cellDiagram.addEventListener("click", (event) => {
-    const part = event.target.closest(".organelle");
+.section-heading {
+  margin-bottom: 35px;
+}
 
-    if (!part) return;
+.section-heading h2,
+.field-guide h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 10px 0;
+}
 
-    const key = part.dataset.key;
-    const info = organelleData[key];
+.section-heading > p:last-child {
+  color: var(--muted);
+}
 
-    if (!info) return;
+.kingdom-layout {
+  display: grid;
+  grid-template-columns: 1.5fr .8fr;
+  gap: 24px;
+  align-items: stretch;
+}
 
-    // Remove previous highlight
-    cellDiagram.querySelectorAll(".organelle.selected")
-        .forEach(element => element.classList.remove("selected"));
+.map, .archive-card {
+  padding: 20px;
+  background: #1d1419;
+  border: 1px solid #80603d66;
+}
 
-    // Highlight clicked structure
-    cellDiagram.querySelectorAll(`[data-key="${key}"]`)
-        .forEach(element => element.classList.add("selected"));
+.map > h3 {
+  text-align: center;
+  color: var(--gold);
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 3px;
+}
 
-    // Update information panel
-    organelleName.textContent = info.name;
-    organelleDescription.textContent = info.description;
-});
+.cell-wall {
+  height: 440px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #241923;
+}
+
+.cell-membrane {
+  position: relative;
+  width: 90%;
+  height: 85%;
+  border: 10px solid #987554;
+  border-radius: 25%;
+  background: radial-gradient(#394333, #202b24);
+  box-shadow: inset 0 0 0 5px #d0ad76,
+              0 0 0 5px #34232a;
+}
+
+.place {
+  position: absolute;
+  min-width: 65px;
+  min-height: 55px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #291b22;
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  font-size: 23px;
+  transition: .2s;
+}
+
+.place small {
+  font: 7px 'Cinzel', serif;
+}
+
+.place:hover, .place.active {
+  background: var(--red);
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px #b45a6777;
+}
+
+.nucleus { left: 38%; top: 28%; width: 90px; height: 80px; border-radius: 50%; }
+.nucleolus { left: 44%; top: 37%; min-width: 40px; min-height: 40px; border-radius: 50%; }
+.mitochondria { left: 10%; top: 35%; }
+.golgi { right: 12%; top: 25%; }
+.rough-er { left: 18%; top: 13%; }
+.smooth-er { left: 58%; top: 12%; }
+.ribosomes { left: 57%; top: 49%; }
+.vesicles { right: 17%; top: 57%; }
+.lysosomes { left: 22%; top: 64%; }
+.chloroplasts { left: 7%; top: 76%; }
+.vacuole { left: 40%; top: 66%; width: 125px; height: 80px; border-radius: 40%; }
+
+.map-caption {
+  text-align: center;
+  color: var(--gold);
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+/* ARCHIVE CARD */
+
+.archive-card {
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-card #entry-icon {
+  margin: 30px 0 15px;
+  color: var(--gold);
+  font-size: 42px;
+}
+
+.archive-card > small,
+.archive-card h3 {
+  font-family: 'Cinzel', serif;
+}
+
+.archive-card > small,
+.archive-card h3 {
+  color: var(--gold);
+}
+
+.archive-card h2 {
+  font-size: 27px;
+}
+
+.archive-card p {
+  color: #c5b8a6;
+}
+
+.archive-card hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #80603d66;
+  margin: 15px 0;
+}
+
+.archive-card h3 {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.fact-box {
+  margin-top: 20px;
+  padding: 12px;
+  background: #30212a;
+  border-left: 2px solid var(--gold);
+  color: var(--gold);
+}
+
+.fact-box p {
+  margin-bottom: 0;
+}
+
+#next-entry {
+  margin-top: auto;
+  padding: 12px 0;
+  align-self: flex-start;
+  color: var(--gold);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  cursor: pointer;
+  font: 10px 'Cinzel', serif;
+}
+
+/* FIELD GUIDE */
+
+.field-guide {
+  background: #21161c;
+  border-top: 1px solid #80603d66;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.guide-grid article {
+  padding: 25px;
+  border: 1px solid #80603d66;
+  background: #291b22;
+}
+
+.guide-grid article span {
+  color: var(--gold);
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+.guide-grid h3 {
+  font: 20px 'Cinzel', serif;
+}
+
+.guide-grid p {
+  color: var(--muted);
+}
+
+/* ENDING */
+
+.ending {
+  padding: 90px 20px;
+  text-align: center;
+  background: radial-gradient(#42202a, #160f13 70%);
+}
+
+.ending h2 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+.ending p {
+  color: var(--muted);
+}
+
+.ending a {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--gold);
+  font: 10px 'Cinzel', serif;
+}
+
+footer {
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  background: #100b0e;
+  color: var(--gold);
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+footer small {
+  color: var(--muted);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .castle {
+    max-width: 450px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .kingdom-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    gap: 12px;
+  }
+}
+
+@media(max-width: 520px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .archives, .field-guide {
+    padding: 55px 5%;
+  }
+
+  .cell-wall {
+    height: 360px;
+  }
+
+  .cell-membrane {
+    width: 96%;
+    height: 82%;
+  }
+
+  .place {
+    min-width: 48px;
+    min-height: 43px;
+    padding: 3px;
+    font-size: 18px;
+  }
+
+  .place small {
+    font-size: 5px;
+  }
+
+  .nucleus { width: 70px; height: 65px; }
+  .vacuole { width: 95px; height: 65px; }
+  .nucleolus { min-width: 32px; min-height: 32px; }
+}
