@@ -2,118 +2,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Kingdom of Eukaryota</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingdom of Eukaryota</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="ambient"></div>
+    <div id="viewport">
+        <main id="world">
 
-  <header class="royal-header">
-    <div class="crest">♜</div>
-    <div>
-      <h1>THE KINGDOM OF EUKARYOTA</h1>
-      <p>BY ORDER OF THE CROWN, LIFE SHALL ENDURE.</p>
+            <!-- BLACK OPENING -->
+            <section class="scene void"></section>
+
+            <!-- CASTLE EXTERIOR -->
+            <section class="scene exterior">
+                <div class="moon"></div>
+
+                <div class="castle">
+                    <div class="tower left-tower">
+                        <div class="spire"></div>
+                        <div class="window"></div>
+                    </div>
+
+                    <div class="tower right-tower">
+                        <div class="spire"></div>
+                        <div class="window"></div>
+                    </div>
+
+                    <div class="castle-body">
+                        <div class="castle-title">
+                            KINGDOM OF EUKARYOTA
+                        </div>
+
+                        <div class="door-frame">
+                            <div class="door-light"></div>
+                            <div class="door left-door"></div>
+                            <div class="door right-door"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GREAT HALL -->
+            <section class="scene interior">
+                <div class="hall">
+                    <div class="hall-top">✦ ✦ ✦</div>
+
+                    <p>THE ROYAL CHRONICLES</p>
+
+                    <h1>THE KINGDOM<br>OF EUKARYOTA</h1>
+
+                    <div class="divider"></div>
+
+                    <p class="motto">
+                        By Order of the Crown,<br>
+                        Life Shall Endure.
+                    </p>
+
+                    <div class="hall-buttons">
+                        <button>THE ROYAL CAPITAL</button>
+                        <button>THE ROYAL ARCHIVES</button>
+                        <button>THE SOVEREIGN'S CHALLENGE</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
     </div>
-    <div class="crest">♜</div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <p class="eyebrow">THE SOVEREIGN'S DOMAIN</p>
-        <h2>ENTER THE<br><span>FORBIDDEN REALM</span></h2>
-        <p class="motto">"By Order of the Crown, Life Shall Endure."</p>
-        <button id="enter-kingdom">ENTER THE KINGDOM</button>
-        <div class="scroll-hint">▼ &nbsp; DESCEND INTO THE REALM &nbsp; ▼</div>
-      </div>
-    </section>
+    <div id="intro">
+        <button id="start">START</button>
+    </div>
 
-    <section class="decree">
-      <p class="eyebrow">ROYAL PROCLAMATION</p>
-      <h2>A KINGDOM BUILT UPON LIFE</h2>
-      <p>
-        Beneath the crown lies a complex realm of countless
-        structures, each entrusted with a sacred duty.
-        Together, they sustain the Kingdom of Eukaryota.
-      </p>
-      <div class="signature">— The Sovereign</div>
-    </section>
-
-    <section class="archives" id="archives">
-      <p class="eyebrow">THE ROYAL ARCHIVES</p>
-      <h2>THE KINGDOM'S INNER REALM</h2>
-      <p class="section-intro">
-        Select a royal structure to uncover its purpose.
-      </p>
-
-      <div class="kingdom-layout">
-        <div class="map">
-          <h3>THE LIVING DOMAIN</h3>
-          <div class="cell-wall">
-            <div class="cell-membrane">
-              <button class="place nucleus" data-organ="nucleus">ROYAL CASTLE</button>
-              <button class="place mitochondria" data-organ="mitochondria">FOUNDRY</button>
-              <button class="place golgi" data-organ="golgi">POSTAL HALL</button>
-              <button class="place rough-er" data-organ="roughER">WORKSHOPS</button>
-              <button class="place smooth-er" data-organ="smoothER">ALCHEMY HALL</button>
-              <button class="place ribosomes" data-organ="ribosomes">ARTISANS</button>
-              <button class="place chloroplast" data-organ="chloroplasts">SUN TEMPLE</button>
-              <button class="place vacuole" data-organ="vacuole">TREASURY</button>
-              <button class="place nucleolus" data-organ="nucleolus">ROYAL ADVISOR</button>
-              <button class="place lysosome" data-organ="lysosomes">PURIFIERS</button>
-              <button class="place vesicles" data-organ="vesicles">COURIERS</button>
-            </div>
-          </div>
-          <p class="map-caption">THE SOVEREIGN'S TERRITORY</p>
-        </div>
-
-        <div class="archive-card">
-          <p class="eyebrow">ROYAL RECORD</p>
-          <h3 id="organ-title">Awaiting Selection</h3>
-          <div class="ornament">✦ ━━━━━ ✦</div>
-          <p id="organ-description">
-            Select a location on the kingdom map to inspect its
-            duties and biological purpose.
-          </p>
-          <button id="next-entry">NEXT RECORD →</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="field-guide">
-      <p class="eyebrow">THE OUTER DEFENSES</p>
-      <h2>THE KINGDOM'S PROTECTORS</h2>
-      <div class="guide-grid">
-        <article>
-          <span>♜</span>
-          <h3>THE STONE WALL</h3>
-          <p>The cell wall provides structural support and protection.</p>
-        </article>
-        <article>
-          <span>⚔</span>
-          <h3>THE BORDER GUARD</h3>
-          <p>The cell membrane controls what enters and leaves the cell.</p>
-        </article>
-        <article>
-          <span>✧</span>
-          <h3>THE KINGDOM GROUNDS</h3>
-          <p>The cytoplasm holds the organelles and supports cellular activity.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>THE KINGDOM OF EUKARYOTA</p>
-    <p>UNDER THE REIGN OF THE SOVEREIGN</p>
-    <p>✦ BY ORDER OF THE CROWN, LIFE SHALL ENDURE. ✦</p>
-  </footer>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
+
