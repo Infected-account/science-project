@@ -34,6 +34,23 @@ button.addEventListener("click", async () => {
 
     await wait(1800);
 
+    // DATA CENTER NAVIGATION
+
+const datacenterButton = document.getElementById("datacenterButton");
+const backButton = document.getElementById("backButton");
+const datacenterSlide = document.getElementById("datacenterSlide");
+
+// INTRO → DATA CENTER
+datacenterButton.addEventListener("click", () => {
+    introSlide.classList.remove("visible");
+    datacenterSlide.classList.add("visible");
+});
+
+// DATA CENTER → INTRO
+backButton.addEventListener("click", () => {
+    datacenterSlide.classList.remove("visible");
+    introSlide.classList.add("visible");
+});
     // STEP 4: INTRODUCTORY SLIDE APPEARS
     introSlide.classList.add("visible");
 
