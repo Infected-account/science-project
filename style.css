@@ -154,3 +154,25 @@ body {
     font-size: 12px;
     letter-spacing: 3px;
 }
+
+#doorButton {
+    background: #252c32;
+    color: #e5e5e5;
+    border: 2px solid #77838b;
+    padding: 16px 35px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#doorButton:hover {
+    background: #a52b2b;
+    box-shadow: 0 0 20px #ff3030;
+}
+
+#doorStatus {
+    color: #ff4040;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
