@@ -1,22 +1,18 @@
-
 const door = document.getElementById("blastDoor");
 const button = document.getElementById("doorButton");
 const status = document.getElementById("doorStatus");
 const light = document.querySelector(".interior-light");
 
-let isOpen = false;
-
 button.addEventListener("click", () => {
-    isOpen = !isOpen;
 
-    door.classList.toggle("open", isOpen);
-    light.style.opacity = isOpen ? "1" : "0";
+    door.classList.add("open");
 
-    status.textContent = isOpen
-        ? "DOOR OPEN"
-        : "DOOR SEALED";
+    light.style.opacity = "1";
 
-    button.textContent = isOpen
-        ? "CLOSE FACILITY DOOR"
-        : "OPEN FACILITY DOOR";
+    status.textContent = "DOOR OPEN";
+
+    button.textContent = "DOOR OPENED";
+
+    button.disabled = true;
+
 });
