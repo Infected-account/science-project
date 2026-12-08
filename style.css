@@ -433,3 +433,64 @@ body {
     visibility: visible;
     transform: scale(1);
 }
+
+/* MATCH ALL NAVIGATION BUTTONS TO THE FACILITY UI */
+#introSlide button,
+#datacenterSlide button,
+#doorButton,
+#datacenterButton,
+#backButton {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-block;
+    padding: 15px 24px;
+    background: linear-gradient(180deg, #35434d 0%, #182129 100%);
+    color: #e2e8ec;
+    border: 1px solid #788995;
+    border-radius: 2px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 14px rgba(0,0,0,0.45);
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+#introSlide button:hover,
+#datacenterSlide button:hover,
+#doorButton:hover,
+#datacenterButton:hover,
+#backButton:hover {
+    background: linear-gradient(180deg, #536875 0%, #293b48 100%);
+    color: #ffffff;
+    border-color: #d3ad50;
+    box-shadow: 0 0 18px rgba(211,173,80,0.28);
+    transform: translateY(-2px);
+}
+
+#introSlide button:active,
+#datacenterSlide button:active,
+#doorButton:active,
+#datacenterButton:active,
+#backButton:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+}
+
+#introSlide button:focus-visible,
+#datacenterSlide button:focus-visible,
+#doorButton:focus-visible,
+#datacenterButton:focus-visible,
+#backButton:focus-visible {
+    outline: 2px solid #d3ad50;
+    outline-offset: 4px;
+}
+
+#doorButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
