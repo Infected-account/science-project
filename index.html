@@ -1,81 +1,31 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kingdom of Eukaryota</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <div id="viewport">
-        <main id="world">
-
-            <!-- BLACK OPENING -->
-            <section class="scene void"></section>
-
-            <!-- CASTLE EXTERIOR -->
-            <section class="scene exterior">
-                <div class="moon"></div>
-
-                <div class="castle">
-                    <div class="tower left-tower">
-                        <div class="spire"></div>
-                        <div class="window"></div>
-                    </div>
-
-                    <div class="tower right-tower">
-                        <div class="spire"></div>
-                        <div class="window"></div>
-                    </div>
-
-                    <div class="castle-body">
-                        <div class="castle-title">
-                            KINGDOM OF EUKARYOTA
-                        </div>
-
-                        <div class="door-frame">
-                            <div class="door-light"></div>
-                            <div class="door left-door"></div>
-                            <div class="door right-door"></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- GREAT HALL -->
-            <section class="scene interior">
-                <div class="hall">
-                    <div class="hall-top">✦ ✦ ✦</div>
-
-                    <p>THE ROYAL CHRONICLES</p>
-
-                    <h1>THE KINGDOM<br>OF EUKARYOTA</h1>
-
-                    <div class="divider"></div>
-
-                    <p class="motto">
-                        By Order of the Crown,<br>
-                        Life Shall Endure.
-                    </p>
-
-                    <div class="hall-buttons">
-                        <button>THE ROYAL CAPITAL</button>
-                        <button>THE ROYAL ARCHIVES</button>
-                        <button>THE SOVEREIGN'S CHALLENGE</button>
-                    </div>
-                </div>
-            </section>
-
-        </main>
+<div class="facility">
+    <div class="facility-label">
+        EUKARYOTIC RESEARCH DIVISION
     </div>
 
-    <div id="intro">
-        <button id="start">START</button>
+    <div class="warning-lights">
+        <span></span>
+        <span></span>
+        <span></span>
     </div>
 
-    <script src="script.js"></script>
-</body>
-</html>
+    <div class="entrance">
+        <div class="interior-light"></div>
 
+        <div class="blast-door" id="blastDoor">
+            <div class="door-stripe"></div>
+            <div class="door-center">
+                <h2>AUTHORIZED PERSONNEL ONLY</h2>
+                <p>SECURITY LEVEL 04</p>
+            </div>
+            <div class="door-bottom"></div>
+        </div>
+    </div>
+
+    <button id="doorButton">OPEN FACILITY DOOR</button>
+
+    <div class="status" id="doorStatus">
+        DOOR SEALED
+    </div>
+</div>
