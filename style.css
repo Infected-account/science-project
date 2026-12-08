@@ -176,3 +176,90 @@ body {
     font-size: 12px;
     letter-spacing: 4px;
 }
+
+
+/* CAMERA ZOOM */
+
+.facility {
+    transition: transform 1.8s cubic-bezier(.2,.8,.2,1);
+    transform-origin: center 55%;
+}
+
+.facility.zooming {
+    transform: scale(2.5);
+}
+
+/* INTRODUCTION SLIDE */
+
+#introSlide {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(ellipse at center, #29333c, #090c11 80%);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.15);
+
+    transition:
+        opacity 1.2s,
+        transform 1.8s,
+        visibility 1.2s;
+}
+
+#introSlide.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.intro-content {
+    width: 85%;
+    max-width: 850px;
+    text-align: center;
+}
+
+.intro-label {
+    color: #d3ad50;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.intro-content h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    letter-spacing: 5px;
+    color: #e1e5e8;
+    text-shadow: 0 0 25px #637b91;
+}
+
+.intro-line {
+    width: 180px;
+    height: 2px;
+    background: #d3ad50;
+    margin: 35px auto;
+}
+
+.intro-content h2 {
+    color: #d3ad50;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.intro-content p {
+    color: #b5c0ca;
+    line-height: 1.8;
+}
+
+.intro-classification {
+    margin-top: 50px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #e14b4b !important;
+}
