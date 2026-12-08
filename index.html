@@ -1,33 +1,55 @@
-<link rel="stylesheet" href="style.css">
-<div class="facility">
-    <div class="facility-label">
-        EUKARYOTIC RESEARCH DIVISION
-    </div>
 
-    <div class="warning-lights">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <div class="entrance">
-        <div class="interior-light"></div>
+    <title>Eukaryotic Research Division</title>
 
-        <div class="blast-door" id="blastDoor">
-            <div class="door-stripe"></div>
-            <div class="door-center">
-                <h2>AUTHORIZED PERSONNEL ONLY</h2>
-                <p>SECURITY LEVEL 04</p>
-            </div>
-            <div class="door-bottom"></div>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="facility">
+
+        <div class="facility-label">
+            EUKARYOTIC RESEARCH DIVISION
         </div>
+
+        <div class="warning-lights">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="entrance">
+            <div class="interior-light"></div>
+
+            <div class="blast-door" id="blastDoor">
+                <div class="door-stripe"></div>
+
+                <div class="door-center">
+                    <h2>AUTHORIZED PERSONNEL ONLY</h2>
+                    <p>SECURITY LEVEL 04</p>
+                </div>
+
+                <div class="door-bottom"></div>
+            </div>
+        </div>
+
+        <button id="doorButton">
+            OPEN FACILITY DOOR
+        </button>
+
+        <div class="status" id="doorStatus">
+            DOOR SEALED
+        </div>
+
     </div>
 
-<script src="script.js"></script>
-    
-    <button id="doorButton">OPEN FACILITY DOOR</button>
+    <script src="./script.js"></script>
 
-    <div class="status" id="doorStatus">
-        DOOR SEALED
-    </div>
-</div>
+</body>
+</html>
