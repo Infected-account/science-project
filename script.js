@@ -1,35 +1,22 @@
 
-const start = document.getElementById("start");
-const intro = document.getElementById("intro");
-const world = document.getElementById("world");
+const door = document.getElementById("blastDoor");
+const button = document.getElementById("doorButton");
+const status = document.getElementById("doorStatus");
+const light = document.querySelector(".interior-light");
 
-const exterior = document.querySelector(".exterior");
+let isOpen = false;
 
-const wait = ms =>
-    new Promise(resolve => setTimeout(resolve, ms));
+button.addEventListener("click", () => {
+    isOpen = !isOpen;
 
-let started = false;
+    door.classList.toggle("open", isOpen);
+    light.style.opacity = isOpen ? "1" : "0";
 
-start.addEventListener("click", async () => {
-    if (started) return;
-    started = true;
+    status.textContent = isOpen
+        ? "DOOR OPEN"
+        : "DOOR SEALED";
 
-    // Fade away the start screen
-    intro.classList.add("hidden");
-
-    await wait(1000);
-
-    // Camera pans down to the castle
-    world.classList.add("gates");
-
-    await wait(3500);
-
-    // Castle doors open
-    exterior.classList.add("doors-open");
-
-    await wait(2200);
-
-    // Camera enters the castle
-    world.classList.add("inside");
-
+    button.textContent = isOpen
+        ? "CLOSE FACILITY DOOR"
+        : "OPEN FACILITY DOOR";
 });
