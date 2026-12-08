@@ -404,3 +404,32 @@ body {
         grid-template-columns: 1fr;
     }
 }
+/* DATA CENTER SLIDE VISIBILITY */
+
+#datacenterSlide {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #29333c,
+        #090c11 80%
+    );
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.1);
+
+    transition: opacity 1s, transform 1s, visibility 1s;
+}
+
+#datacenterSlide.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
