@@ -32,7 +32,7 @@ button.addEventListener("click", async () => {
     // STEP 3: CAMERA ZOOMS THROUGH THE ENTRANCE
     facility.classList.add("zooming");
 
-    await wait(900);
+    await wait(1800);
 
     // STEP 4: INTRODUCTORY SLIDE APPEARS
     introSlide.classList.add("visible");
