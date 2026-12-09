@@ -494,3 +494,251 @@ body {
     transform: none;
 }
 
+
+
+/* RESEARCH SLIDES */
+.research-slide {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 42px 24px;
+    background: radial-gradient(ellipse at center, #202a32, #090c11 78%);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.035);
+    transition: opacity .75s ease, transform .9s ease, visibility .75s;
+}
+.research-slide.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+.research-content {
+    width: min(1050px, 100%);
+    margin: auto;
+    text-align: center;
+}
+.research-content > h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(38px, 6vw, 68px);
+    letter-spacing: 5px;
+    color: #e1e8ed;
+    text-shadow: 0 0 25px #637b91;
+}
+.research-content > h2 {
+    color: #d3ad50;
+    letter-spacing: 4px;
+    font-size: 15px;
+    margin: 0 0 30px;
+}
+.nucleus-layout, .datacenter-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, .9fr) minmax(320px, 1.1fr);
+    gap: 28px;
+    align-items: center;
+    text-align: left;
+}
+.nucleus-panel, .datacenter-visual {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #53616b;
+    background: rgba(255,255,255,.035);
+}
+.large-nucleus .nucleus-membrane {
+    width: 245px;
+    height: 245px;
+    transform: scale(1.15);
+}
+.large-nucleus .nucleolus {
+    top: 96px;
+    left: 96px;
+}
+.large-nucleus .dna-strand {
+    left: 54px;
+    top: 72px;
+}
+.large-nucleus .pore-one { top: 17px; left: 108px; }
+.large-nucleus .pore-two { bottom: 27px; left: 35px; }
+.large-nucleus .pore-three { right: 17px; top: 132px; }
+.visual-caption {
+    color: #93a5b1;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+.nucleus-information, .datacenter-information {
+    border: 1px solid #53616b;
+    background: rgba(7,12,17,.42);
+    padding: 12px 24px;
+}
+.info-entry {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(130,155,175,.22);
+}
+.info-entry:last-child { border-bottom: 0; }
+.info-entry h3 {
+    color: #d3ad50;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 0 0 6px;
+}
+.info-entry p {
+    color: #c0cbd3;
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0;
+}
+.research-fact {
+    margin: 24px 0;
+    padding: 18px 22px;
+    border-left: 3px solid #d3ad50;
+    background: rgba(211,173,80,.07);
+    color: #c4ced5;
+    text-align: left;
+    line-height: 1.7;
+    font-size: 13px;
+}
+.research-fact span {
+    display: block;
+    color: #d3ad50;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+.research-content button, #doorButton {
+    appearance: none;
+    padding: 15px 24px;
+    margin: 8px 6px;
+    background: linear-gradient(180deg, #35434d, #182129);
+    color: #e2e8ec;
+    border: 1px solid #788995;
+    border-radius: 2px;
+    font: 700 12px Arial, sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: inset 0 1px rgba(255,255,255,.12), 0 4px 14px rgba(0,0,0,.45);
+    transition: .25s ease;
+}
+.research-content button:hover, #doorButton:hover {
+    background: linear-gradient(180deg, #536875, #293b48);
+    border-color: #d3ad50;
+    box-shadow: 0 0 18px rgba(211,173,80,.28);
+    transform: translateY(-2px);
+}
+.research-content button:focus-visible, #doorButton:focus-visible {
+    outline: 2px solid #d3ad50;
+    outline-offset: 4px;
+}
+.research-content .secondary-button {
+    background: transparent;
+    color: #9eabb4;
+    box-shadow: none;
+}
+.large-datacenter {
+    flex-direction: row;
+    gap: 14px;
+    padding: 20px;
+}
+.large-datacenter .server-rack {
+    width: 82px;
+    height: 235px;
+}
+.large-datacenter .server-unit {
+    flex: 1;
+    min-height: 0;
+}
+#binaryTransition {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #03090b;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease, visibility .35s;
+}
+#binaryTransition.active {
+    opacity: 1;
+    visibility: visible;
+}
+.binary-topline {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #55dcae;
+    font-size: 10px;
+    letter-spacing: 4px;
+    z-index: 2;
+}
+#binaryField {
+    position: absolute;
+    inset: -30%;
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 12px;
+    transform: rotate(-9deg) scale(1.15);
+}
+.binary-column {
+    color: #42d9a3;
+    opacity: .55;
+    font: 700 clamp(12px, 1.6vw, 20px)/1.7 monospace;
+    text-shadow: 0 0 10px rgba(66,217,163,.7);
+    white-space: pre;
+    animation: binaryFall var(--fall-speed, 2s) linear infinite;
+    animation-delay: var(--fall-delay, 0s);
+}
+@keyframes binaryFall {
+    from { transform: translateY(-35%); }
+    to { transform: translateY(35%); }
+}
+.transfer-message {
+    position: relative;
+    z-index: 3;
+    padding: 28px 34px;
+    text-align: center;
+    background: rgba(0,8,10,.8);
+    border: 1px solid rgba(66,217,163,.55);
+    box-shadow: 0 0 35px rgba(66,217,163,.16);
+}
+.transfer-message p {
+    color: #72f2bf;
+    font: 700 clamp(17px, 3vw, 25px) monospace;
+    letter-spacing: 3px;
+    margin: 0 0 12px;
+    text-shadow: 0 0 14px rgba(66,217,163,.65);
+}
+.transfer-message span {
+    color: #a4c8bc;
+    font: 10px monospace;
+    letter-spacing: 2px;
+}
+#datacenterSlide .large-datacenter .server-unit span {
+    animation: serverPulse 1.8s infinite alternate;
+}
+#datacenterSlide .large-datacenter .server-unit:nth-child(odd) span {
+    animation-delay: .5s;
+}
+@keyframes serverPulse {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+@media (max-width: 760px) {
+    .nucleus-layout, .datacenter-layout { grid-template-columns: 1fr; }
+    .nucleus-panel, .datacenter-visual { min-height: 300px; }
+    .large-nucleus .nucleus-membrane { transform: scale(.95); }
+    .large-datacenter .server-rack { width: 72px; height: 205px; }
+    .research-slide { padding: 30px 16px; }
+    .research-content > h1 { letter-spacing: 2px; }
+}
