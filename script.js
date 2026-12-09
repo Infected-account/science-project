@@ -98,3 +98,49 @@ nucleusBackButton.addEventListener("click", () => {
     datacenterSlide.classList.remove("visible");
     nucleusSlide.classList.add("visible");
 });
+
+
+// KNOWLEDGE CHECK
+const quizButton = document.getElementById("quizButton");
+const quizSlide = document.getElementById("quizSlide");
+const quizBackButton = document.getElementById("quizBackButton");
+const quizAnswer = document.getElementById("quizAnswer");
+const checkAnswerButton = document.getElementById("checkAnswerButton");
+const quizFeedback = document.getElementById("quizFeedback");
+
+quizButton.addEventListener("click", () => {
+    datacenterSlide.classList.remove("visible");
+    quizSlide.classList.add("visible");
+    quizAnswer.value = "";
+    quizFeedback.textContent = "AWAITING RESPONSE...";
+    quizFeedback.className = "";
+});
+
+function checkQuizAnswer() {
+    const answer = quizAnswer.value.trim().toLowerCase();
+    const acceptedAnswers = ["dna", "deoxyribonucleic acid"];
+
+    if (!answer) {
+        quizFeedback.textContent = "PLEASE ENTER AN ANSWER.";
+        quizFeedback.className = "incorrect";
+        return;
+    }
+
+    if (acceptedAnswers.includes(answer)) {
+        quizFeedback.textContent = "✓ CORRECT. ACCESS GRANTED.";
+        quizFeedback.className = "correct";
+    } else {
+        quizFeedback.textContent = "✕ INCORRECT. TRY AGAIN.";
+        quizFeedback.className = "incorrect";
+    }
+}
+
+checkAnswerButton.addEventListener("click", checkQuizAnswer);
+quizAnswer.addEventListener("keydown", event => {
+    if (event.key === "Enter") checkQuizAnswer();
+});
+
+quizBackButton.addEventListener("click", () => {
+    quizSlide.classList.remove("visible");
+    datacenterSlide.classList.add("visible");
+});
