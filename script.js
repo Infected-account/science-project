@@ -129,9 +129,11 @@ function checkQuizAnswer() {
     if (acceptedAnswers.includes(answer)) {
         quizFeedback.textContent = "✓ CORRECT. ACCESS GRANTED.";
         quizFeedback.className = "correct";
+        continueNucleolusButton.hidden = false;
     } else {
         quizFeedback.textContent = "✕ INCORRECT. TRY AGAIN.";
         quizFeedback.className = "incorrect";
+        continueNucleolusButton.hidden = true;
     }
 }
 
@@ -143,4 +145,90 @@ quizAnswer.addEventListener("keydown", event => {
 quizBackButton.addEventListener("click", () => {
     quizSlide.classList.remove("visible");
     datacenterSlide.classList.add("visible");
+});
+
+
+// CONTINUE FROM THE FIRST KNOWLEDGE CHECK
+const continueNucleolusButton = document.getElementById("continueNucleolusButton");
+const nucleolusSlide = document.getElementById("nucleolusSlide");
+const nucleolusCompareSlide = document.getElementById("nucleolusCompareSlide");
+const nucleolusQuizSlide = document.getElementById("nucleolusQuizSlide");
+const nucleolusCompareButton = document.getElementById("nucleolusCompareButton");
+const nucleolusQuizBackButton = document.getElementById("nucleolusQuizBackButton");
+const nucleolusCompareBackButton = document.getElementById("nucleolusCompareBackButton");
+const nucleolusQuestionButton = document.getElementById("nucleolusQuestionButton");
+const nucleolusQuizReturnButton = document.getElementById("nucleolusQuizReturnButton");
+
+const assemblyTransition = document.getElementById("assemblyTransition");
+const assemblyStatus = document.getElementById("assemblyStatus");
+
+continueNucleolusButton.addEventListener("click", () => {
+    quizSlide.classList.remove("visible");
+    nucleolusSlide.classList.add("visible");
+});
+
+nucleolusQuizBackButton.addEventListener("click", () => {
+    nucleolusSlide.classList.remove("visible");
+    quizSlide.classList.add("visible");
+});
+
+nucleolusCompareButton.addEventListener("click", async () => {
+    assemblyTransition.classList.add("active");
+    assemblyStatus.textContent = "ANALYZING NUCLEOLAR FUNCTION...";
+    await wait(1050);
+    assemblyStatus.textContent = "MAPPING COMPONENT ASSEMBLY...";
+    await wait(1050);
+    assemblyStatus.textContent = "COMPARISON MODEL READY";
+    await wait(850);
+    nucleolusSlide.classList.remove("visible");
+    nucleolusCompareSlide.classList.add("visible");
+    await wait(450);
+    assemblyTransition.classList.remove("active");
+});
+
+nucleolusCompareBackButton.addEventListener("click", () => {
+    nucleolusCompareSlide.classList.remove("visible");
+    nucleolusSlide.classList.add("visible");
+});
+
+nucleolusQuestionButton.addEventListener("click", () => {
+    nucleolusCompareSlide.classList.remove("visible");
+    nucleolusQuizSlide.classList.add("visible");
+    document.getElementById("nucleolusQuizAnswer").value = "";
+    document.getElementById("nucleolusQuizFeedback").textContent = "AWAITING RESPONSE...";
+    document.getElementById("nucleolusQuizFeedback").className = "";
+});
+
+function checkNucleolusAnswer() {
+    const field = document.getElementById("nucleolusQuizAnswer");
+    const feedback = document.getElementById("nucleolusQuizFeedback");
+    const answer = field.value.trim().toLowerCase();
+    const accepted = [
+        "ribosomal rna",
+        "rrna",
+        "ribosome subunits",
+        "ribosomal subunits",
+        "rRNA and ribosome subunits"
+    ].map(value => value.toLowerCase());
+
+    if (!answer) {
+        feedback.textContent = "PLEASE ENTER AN ANSWER.";
+        feedback.className = "incorrect";
+    } else if (accepted.includes(answer)) {
+        feedback.textContent = "✓ CORRECT. KNOWLEDGE VERIFIED.";
+        feedback.className = "correct";
+    } else {
+        feedback.textContent = "✕ NOT QUITE. REVIEW THE RESEARCH FILE.";
+        feedback.className = "incorrect";
+    }
+}
+
+document.getElementById("checkNucleolusAnswerButton").addEventListener("click", checkNucleolusAnswer);
+document.getElementById("nucleolusQuizAnswer").addEventListener("keydown", event => {
+    if (event.key === "Enter") checkNucleolusAnswer();
+});
+
+nucleolusQuizReturnButton.addEventListener("click", () => {
+    nucleolusQuizSlide.classList.remove("visible");
+    nucleolusCompareSlide.classList.add("visible");
 });
