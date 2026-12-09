@@ -1,119 +1,112 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Eukaryotic Research Division</title>
-
     <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
-
     <div class="facility" id="facility">
-
-        <div class="facility-label">
-            EUKARYOTIC RESEARCH DIVISION
-        </div>
-        
-        <div class="warning-lights">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
+        <div class="facility-label">EUKARYOTIC RESEARCH DIVISION</div>
+        <div class="warning-lights"><span></span><span></span><span></span></div>
         <div class="entrance">
             <div class="interior-light"></div>
-
             <div class="blast-door" id="blastDoor">
                 <div class="door-stripe"></div>
-
                 <div class="door-center">
                     <h2>AUTHORIZED PERSONNEL ONLY</h2>
                     <p>SECURITY LEVEL 04</p>
                 </div>
-
                 <div class="door-bottom"></div>
             </div>
         </div>
+        <button id="doorButton">OPEN FACILITY DOOR</button>
+        <div class="status" id="doorStatus">DOOR SEALED</div>
+    </div>
 
-        <button id="doorButton">
-            OPEN FACILITY DOOR
-        </button>
-
-        <div class="status" id="doorStatus">
-            DOOR SEALED
+    <section id="introSlide">
+        <div class="intro-content">
+            <p class="intro-label">CLASSIFIED FACILITY DOCUMENT</p>
+            <h1>EUKARYOTIC<br>RESEARCH DIVISION</h1>
+            <h2>FACILITY INTRODUCTION</h2>
+            <p>Welcome, authorized personnel. You are entering the Eukaryotic Research Division.</p>
+            <p class="intro-classification">SECURITY CLEARANCE: LEVEL 04</p>
+            <button id="nucleusButton">OPEN RESEARCH FILE 001 →</button>
         </div>
+    </section>
 
-    </div>
+    <section id="nucleusSlide" class="research-slide">
+        <div class="research-content">
+            <p class="intro-label">RESEARCH FILE 001 / BIOLOGICAL SYSTEMS</p>
+            <h1>THE NUCLEUS</h1>
+            <h2>BIOLOGICAL CONTROL CENTER</h2>
 
-
-<div class="facility" id="facility">
-
-</div>
-
-<section id="introSlide">
-    <div class="intro-content">
-        <p class="intro-label">
-            CLASSIFIED FACILITY DOCUMENT
-        </p>
-
-        <h1>EUKARYOTIC<br>RESEARCH DIVISION</h1>
-
-<button id="datacenterButton">
-    ENTER DATA CENTER COMPARISON →
-</button>
-
-        <h2>FACILITY INTRODUCTION</h2>
-
-        <p>
-            Welcome, authorized personnel.
-            You are entering the Eukaryotic Research Division.
-        </p>
-
-        <p class="intro-classification">
-            SECURITY CLEARANCE: LEVEL 04
-        </p>
-    </div>
-</section>
-    
-<section id="datacenterSlide">
-
-    <div class="intro-content">
-
-        <p class="intro-label">RESEARCH FILE 001</p>
-
-        <h1>THE NUCLEUS</h1>
-        <h2>BIOLOGICAL DATA CENTER</h2>
-
-        <div class="comparison-grid">
-
-            <!-- NUCLEUS -->
-            <div class="comparison-card">
-                <h2>THE NUCLEUS</h2>
-                <p class="card-subtitle">BIOLOGICAL CONTROL CENTER</p>
-
-                <div class="nucleus-visual">
-                    <div class="nucleus-membrane">
-                        <span class="nucleus-pore pore-one"></span>
-                        <span class="nucleus-pore pore-two"></span>
-                        <span class="nucleus-pore pore-three"></span>
-                        <div class="dna-strand"></div>
-                        <div class="nucleolus"></div>
+            <div class="nucleus-layout">
+                <div class="nucleus-panel">
+                    <div class="nucleus-visual large-nucleus">
+                        <div class="nucleus-membrane">
+                            <span class="nucleus-pore pore-one"></span>
+                            <span class="nucleus-pore pore-two"></span>
+                            <span class="nucleus-pore pore-three"></span>
+                            <div class="dna-strand"></div>
+                            <div class="nucleolus"></div>
+                        </div>
                     </div>
+                    <p class="visual-caption">SIMPLIFIED NUCLEAR STRUCTURE</p>
                 </div>
 
-                <p>Stores and protects genetic information.</p>
+                <div class="nucleus-information">
+                    <article class="info-entry">
+                        <h3>DNA STORAGE</h3>
+                        <p>The nucleus contains most of the cell's DNA. DNA holds the instructions used to build, operate, and maintain the cell.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>NUCLEAR ENVELOPE</h3>
+                        <p>A double membrane surrounds the nucleus, separating its contents from the cytoplasm.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>NUCLEAR PORES</h3>
+                        <p>These tiny openings regulate what enters and leaves the nucleus, including RNA and proteins.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>NUCLEOLUS</h3>
+                        <p>The nucleolus makes ribosomal RNA and helps assemble the parts that become ribosomes.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>GENE INSTRUCTIONS</h3>
+                        <p>When a gene is used, its information is copied into RNA. The cell uses these instructions to help make proteins.</p>
+                    </article>
+                </div>
             </div>
 
-            <!-- DATA CENTER -->
-            <div class="comparison-card">
-                <h2>THE DATA CENTER</h2>
-                <p class="card-subtitle">DIGITAL INFORMATION CENTER</p>
+            <div class="research-fact">
+                <span>DIVISION NOTE</span>
+                The nucleus helps coordinate cell activities by controlling which genetic instructions are used.
+            </div>
 
-                <div class="datacenter-visual">
+            <button id="transferButton">INITIATE DIGITAL TRANSFER →</button>
+            <button class="secondary-button" id="introBackButton">← RETURN TO INTRODUCTION</button>
+        </div>
+    </section>
+
+    <div id="binaryTransition" aria-hidden="true">
+        <div class="binary-topline">EUKARYOTIC RESEARCH DIVISION / DATA TRANSFER</div>
+        <div id="binaryField"></div>
+        <div class="transfer-message">
+            <p id="transferStatus">BIOLOGICAL DATA DETECTED</p>
+            <span>CONVERTING INFORMATION TO DIGITAL FORMAT</span>
+        </div>
+    </div>
+
+    <section id="datacenterSlide" class="research-slide">
+        <div class="research-content">
+            <p class="intro-label">RESEARCH FILE 002 / DIGITAL SYSTEMS</p>
+            <h1>THE DATA CENTER</h1>
+            <h2>DIGITAL INFORMATION CENTER</h2>
+
+            <div class="datacenter-layout">
+                <div class="datacenter-visual large-datacenter">
                     <div class="server-rack">
                         <div class="server-unit"><span></span><span></span><span></span></div>
                         <div class="server-unit"><span></span><span></span><span></span></div>
@@ -121,7 +114,13 @@
                         <div class="server-unit"><span></span><span></span><span></span></div>
                         <div class="server-unit"><span></span><span></span><span></span></div>
                     </div>
-
+                    <div class="server-rack">
+                        <div class="server-unit"><span></span><span></span><span></span></div>
+                        <div class="server-unit"><span></span><span></span><span></span></div>
+                        <div class="server-unit"><span></span><span></span><span></span></div>
+                        <div class="server-unit"><span></span><span></span><span></span></div>
+                        <div class="server-unit"><span></span><span></span><span></span></div>
+                    </div>
                     <div class="server-rack">
                         <div class="server-unit"><span></span><span></span><span></span></div>
                         <div class="server-unit"><span></span><span></span><span></span></div>
@@ -131,20 +130,39 @@
                     </div>
                 </div>
 
-                <p>Stores and manages digital information.</p>
+                <div class="datacenter-information">
+                    <article class="info-entry">
+                        <h3>SERVER SYSTEMS</h3>
+                        <p>Servers are computers that process requests, run applications, and provide digital services.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>DATA STORAGE</h3>
+                        <p>Storage drives and systems preserve files, databases, and other digital information.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>NETWORKING</h3>
+                        <p>Network equipment connects computers and moves information between systems.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>COOLING</h3>
+                        <p>Cooling systems remove the heat produced by computers so equipment can operate reliably.</p>
+                    </article>
+                    <article class="info-entry">
+                        <h3>BACKUP POWER</h3>
+                        <p>Backup power systems help keep important equipment running during electrical interruptions.</p>
+                    </article>
+                </div>
             </div>
 
+            <div class="research-fact">
+                <span>COMPARISON RESULT</span>
+                A nucleus stores genetic instructions for a living cell. A data center stores and processes digital information. Both manage information, but they work in very different ways.
+            </div>
+
+            <button class="secondary-button" id="nucleusBackButton">← RETURN TO NUCLEUS</button>
         </div>
+    </section>
 
-        <button id="backButton">← RETURN TO INTRODUCTION</button>
-
-    </div>
-
-</section>
-
-    
-<script src="./script.js"></script>
-
-
+    <script src="./script.js"></script>
 </body>
 </html>
