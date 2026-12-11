@@ -26,13 +26,53 @@
     </div>
 
     <section id="introSlide">
-        <div class="intro-content">
-            <p class="intro-label">CLASSIFIED FACILITY DOCUMENT</p>
-            <h1>EUKARYOTIC<br>RESEARCH DIVISION</h1>
-            <h2>FACILITY INTRODUCTION</h2>
-            <p>Welcome, authorized personnel. You are entering the Eukaryotic Research Division.</p>
-            <p class="intro-classification">SECURITY CLEARANCE: LEVEL 04</p>
-            <button id="nucleusButton">OPEN RESEARCH FILE 001 →</button>
+        <div class="vhs-intro">
+            <div class="vhs-briefing">
+                <p class="intro-label">INCOMING MATERIAL / RESEARCH DEPARTMENT</p>
+                <h1>FIELD BRIEFING<br><span>001-A</span></h1>
+                <h2>AUTHORIZED VHS TRANSMISSION</h2>
+                <p>A physical recording has been delivered by the Eukaryotic Research Division.</p>
+                <p class="intro-classification">CLASSIFICATION: LEVEL 04 / INTERNAL USE ONLY</p>
+                <p class="vhs-instruction">INSERT THE TAPE TO BEGIN THE BRIEFING</p>
+            </div>
+
+            <div class="vhs-interaction">
+                <div class="crt-television" id="crtTelevision">
+                    <div class="tv-shell">
+                        <div class="tv-screen-frame">
+                            <div class="tv-screen" id="tvScreen">
+                                <div class="tv-screen-noise"></div>
+                                <div class="tv-screen-content">
+                                    <span> E.R.D. SIGNAL RECEIVED </span>
+                                    <strong>NO TAPE INSERTED</strong>
+                                    <small>AWAITING PLAYBACK</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tv-controls">
+                            <span class="tv-brand">E.R.D. / CRT-04</span>
+                            <i></i><i></i><i></i>
+                        </div>
+                        <div class="tv-vhs-slot" id="tvVhsSlot">
+                            <span>VHS SLOT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vhs-tape-wrap">
+                    <div id="vhsTape" class="vhs-tape" role="button" tabindex="0" aria-label="Drag or press Enter to insert the VHS tape">
+                        <div class="tape-label">
+                            <span>PROPERTY OF E.R.D.</span>
+                            <strong>RESEARCH<br>BRIEFING 001</strong>
+                            <small>PLAY ONLY ON AUTHORIZED EQUIPMENT</small>
+                        </div>
+                        <div class="tape-window"><i></i><i></i></div>
+                        <div class="tape-reel reel-left"></div>
+                        <div class="tape-reel reel-right"></div>
+                    </div>
+                    <p id="vhsStatus" role="status">DRAG THE VHS TAPE INTO THE TELEVISION</p>
+                </div>
+            </div>
         </div>
     </section>
 
