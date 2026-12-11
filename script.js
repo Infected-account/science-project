@@ -172,18 +172,34 @@ nucleolusQuizBackButton.addEventListener("click", () => {
     quizSlide.classList.add("visible");
 });
 
+const physicalFileOverlay = document.getElementById("physicalFileOverlay");
+const fileOpeningStatus = document.getElementById("fileOpeningStatus");
+const fileContinueButton = document.getElementById("fileContinueButton");
+let fileIsOpening = false;
+
 nucleolusCompareButton.addEventListener("click", async () => {
-    assemblyTransition.classList.add("active");
-    assemblyStatus.textContent = "ANALYZING NUCLEOLAR FUNCTION...";
-    await wait(1050);
-    assemblyStatus.textContent = "MAPPING COMPONENT ASSEMBLY...";
-    await wait(1050);
-    assemblyStatus.textContent = "COMPARISON MODEL READY";
-    await wait(850);
+    if (fileIsOpening) return;
+    fileIsOpening = true;
+    fileContinueButton.hidden = true;
+    physicalFileOverlay.classList.remove("opening", "revealed");
+    physicalFileOverlay.classList.add("active");
+    fileOpeningStatus.textContent = "RETRIEVING PHYSICAL ARCHIVE...";
+    await wait(650);
+    fileOpeningStatus.textContent = "UNSEALING CLASSIFIED FOLDER...";
+    physicalFileOverlay.classList.add("opening");
+    await wait(1550);
+    fileOpeningStatus.textContent = "DOCUMENT FOUND / ACCESS CODE RECOVERED";
+    physicalFileOverlay.classList.add("revealed");
+    await wait(1500);
+    fileContinueButton.hidden = false;
+    fileIsOpening = false;
+});
+
+fileContinueButton.addEventListener("click", async () => {
+    physicalFileOverlay.classList.remove("active", "opening", "revealed");
     nucleolusSlide.classList.remove("visible");
     nucleolusCompareSlide.classList.add("visible");
-    await wait(450);
-    assemblyTransition.classList.remove("active");
+    fileOpeningStatus.textContent = "RETRIEVING PHYSICAL ARCHIVE...";
 });
 
 nucleolusCompareBackButton.addEventListener("click", () => {
