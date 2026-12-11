@@ -270,21 +270,13 @@
         <button id="fileContinueButton" hidden>OPEN COMPARISON RECORD →</button>
     </div>
 
-    <div id="assemblyTransition" aria-hidden="true">
-        <div class="assembly-scanline"></div>
-        <div class="assembly-content">
-            <p>RESEARCH DIVISION / SYSTEM ANALOGY</p>
-            <h2 id="assemblyStatus">ANALYZING NUCLEOLAR FUNCTION...</h2>
-            <div class="assembly-progress"><span></span></div>
-            <small>PREPARING COMPARISON MODEL</small>
-        </div>
-    </div>
 
-    <section id="nucleolusCompareSlide" class="research-slide">
+
+    <section id="assemblyLineSlide" class="research-slide">
         <div class="research-content">
-            <p class="intro-label">RESEARCH FILE 005 / FUNCTIONAL COMPARISON</p>
-            <h1>ASSEMBLY &amp; PRODUCTION</h1>
-            <h2>THE NUCLEOLUS / DATA CENTER HARDWARE WORKFLOW</h2>
+            <p class="intro-label">RESEARCH FILE 005 / COMPONENT PREPARATION</p>
+            <h1>THE ASSEMBLY LINE</h1>
+            <h2>PREPARING THE PARTS FOR A LARGER SYSTEM</h2>
 
             <div class="assembly-comparison">
                 <article class="assembly-card">
@@ -292,7 +284,7 @@
                         <div class="mini-nucleus"><span></span></div>
                     </div>
                     <h3>THE NUCLEOLUS</h3>
-                    <p>Produces rRNA and assembles ribosomal subunits from rRNA and proteins. These subunits are later used to form working ribosomes.</p>
+                    <p>The nucleolus produces ribosomal RNA (rRNA) and combines it with proteins to assemble the small and large ribosomal subunits.</p>
                     <div class="role-tag">BIOLOGICAL COMPONENT ASSEMBLY</div>
                 </article>
                 <div class="comparison-symbol">↔</div>
@@ -300,19 +292,76 @@
                     <div class="assembly-icon digital-icon">
                         <div class="mini-server"><span></span><span></span><span></span></div>
                     </div>
-                    <h3>DATA CENTER HARDWARE WORKFLOW</h3>
-                    <p>Hardware teams prepare, configure, and test computer components so servers can be assembled and put into operation.</p>
+                    <h3>HARDWARE ASSEMBLY</h3>
+                    <p>Technicians prepare and test computer components before they are fitted into complete server systems.</p>
                     <div class="role-tag">TECHNOLOGICAL COMPONENT PREPARATION</div>
                 </article>
             </div>
 
             <div class="research-fact">
-                <span>COMPARISON RESULT</span>
-                Both examples involve preparing components that are needed for a larger system to work. The nucleolus assembles ribosomal subunits inside a cell, while people prepare hardware for computer systems. This is a functional analogy, not an exact match.
+                <span>ASSEMBLY REPORT</span>
+                Both processes prepare smaller components that are needed by a larger system. The nucleolus assembles ribosomal subunits; hardware teams assemble computer equipment. This is a functional analogy, not an exact match.
+            </div>
+
+            <button id="startShippingButton">SEND COMPLETED COMPONENTS →</button>
+            <button class="secondary-button" id="assemblyLineBackButton">← RETURN TO NUCLEOLUS FILE</button>
+        </div>
+    </section>
+
+    <div id="shippingTransition" aria-hidden="true">
+        <div class="shipping-header">E.R.D. LOGISTICS / INTERNAL COMPONENT TRANSFER</div>
+        <div class="shipping-stage">
+            <div class="shipping-bay">
+                <div class="shipping-label">ASSEMBLY BAY 04</div>
+                <div class="conveyor-belt">
+                    <div class="conveyor-rollers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="shipping-crate crate-one"><span>RIBOSOME<br>SUBUNITS</span></div>
+                    <div class="shipping-crate crate-two"><span>HARDWARE<br>MODULES</span></div>
+                </div>
+                <div class="shipping-destination">→ SECURE RECEIVING / PRODUCTION FLOOR</div>
+            </div>
+            <div class="shipping-truck"><div class="truck-cargo">E.R.D. / TRANSIT</div><div class="truck-cab"></div><div class="truck-wheel wheel-one"></div><div class="truck-wheel wheel-two"></div></div>
+        </div>
+        <div class="shipping-readout">
+            <p id="shippingStatus">PACKAGING COMPLETED COMPONENTS...</p>
+            <div class="shipping-progress"><span></span></div>
+            <small>TRANSFER ROUTE: ASSEMBLY BAY → PRODUCTION FLOOR</small>
+        </div>
+    </div>
+
+    <section id="nucleolusCompareSlide" class="research-slide">
+        <div class="research-content">
+            <p class="intro-label">RESEARCH FILE 006 / PRODUCTION &amp; DEPLOYMENT</p>
+            <h1>PRODUCTION</h1>
+            <h2>PUTTING ASSEMBLED COMPONENTS TO WORK</h2>
+
+            <div class="assembly-comparison">
+                <article class="assembly-card">
+                    <div class="assembly-icon biological-icon">
+                        <div class="mini-nucleus"><span></span></div>
+                    </div>
+                    <h3>RIBOSOME PRODUCTION</h3>
+                    <p>The ribosomal subunits leave the nucleus through nuclear pores. In the cytoplasm, the subunits can join to form working ribosomes, which build proteins using instructions carried by messenger RNA.</p>
+                    <div class="role-tag">CELLULAR PROTEIN PRODUCTION</div>
+                </article>
+                <div class="comparison-symbol">↔</div>
+                <article class="assembly-card">
+                    <div class="assembly-icon digital-icon">
+                        <div class="mini-server"><span></span><span></span><span></span></div>
+                    </div>
+                    <h3>SERVER DEPLOYMENT</h3>
+                    <p>Prepared hardware is delivered to a data center, installed into server racks, connected to power and networks, and tested before it handles real workloads.</p>
+                    <div class="role-tag">TECHNOLOGICAL SYSTEM DEPLOYMENT</div>
+                </article>
+            </div>
+
+            <div class="research-fact">
+                <span>PRODUCTION REPORT</span>
+                Assembly prepares the parts. Production puts those parts to work. Ribosomes make proteins for the cell, while deployed servers process and store digital information.
             </div>
 
             <button id="nucleolusQuestionButton">PROCEED TO KNOWLEDGE CHECK →</button>
-            <button class="secondary-button" id="nucleolusCompareBackButton">← RETURN TO NUCLEOLUS FILE</button>
+            <button class="secondary-button" id="nucleolusCompareBackButton">← RETURN TO ASSEMBLY LINE</button>
         </div>
     </section>
 
