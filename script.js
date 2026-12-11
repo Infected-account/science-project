@@ -117,7 +117,8 @@ function beginVhsDrag(event) {
     vhsTape.style.top = rect.top + "px";
     vhsTape.style.width = rect.width + "px";
 
-    if (vhsTape.setPointerCapture) vhsTape.setPointerCapture(event.pointerId);
+    // Track from the document so dragging still works if the pointer leaves
+    // the tape or the tape is moved out of its original layout container.
 }
 
 function moveVhsDrag(event) {
@@ -134,10 +135,20 @@ async function finishVhsDrag() {
     const slotRect = tvVhsSlot.getBoundingClientRect();
     const tapeCenterX = tapeRect.left + tapeRect.width / 2;
     const tapeCenterY = tapeRect.top + tapeRect.height / 2;
-    const insideSlot = tapeCenterX > slotRect.left - 80 &&
-        tapeCenterX < slotRect.right + 80 &&
-        tapeCenterY > slotRect.top - 65 &&
-        tapeCenterY < slotRect.bottom + 65;
+    const tvShell = document.querySelector(".tv-shell");
+    const tvRect = tvShell ? tvShell.getBoundingClientRect() : slotRect;
+
+    // Accept a drop anywhere over the television's lower half, or directly
+    // over the VHS slot. This feels like inserting a cassette, not pixel hunting.
+    const overTelevision = tapeCenterX >= tvRect.left - 35 &&
+        tapeCenterX <= tvRect.right + 35 &&
+        tapeCenterY >= tvRect.top + tvRect.height * 0.35 &&
+        tapeCenterY <= tvRect.bottom + 35;
+    const overSlot = tapeCenterX >= slotRect.left - 125 &&
+        tapeCenterX <= slotRect.right + 125 &&
+        tapeCenterY >= slotRect.top - 95 &&
+        tapeCenterY <= slotRect.bottom + 95;
+    const insideSlot = overTelevision || overSlot;
 
     if (!insideSlot) {
         vhsTape.classList.remove("dragging");
@@ -176,9 +187,9 @@ async function finishVhsDrag() {
 }
 
 vhsTape.addEventListener("pointerdown", beginVhsDrag);
-vhsTape.addEventListener("pointermove", moveVhsDrag);
-vhsTape.addEventListener("pointerup", finishVhsDrag);
-vhsTape.addEventListener("pointercancel", finishVhsDrag);
+document.addEventListener("pointermove", moveVhsDrag);
+document.addEventListener("pointerup", finishVhsDrag);
+document.addEventListener("pointercancel", finishVhsDrag);
 vhsTape.addEventListener("keydown", event => {
     if ((event.key === "Enter" || event.key === " ") && !vhsInserted) {
         event.preventDefault();
