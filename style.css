@@ -1695,3 +1695,14 @@ body::after {
     .vhs-tape { width: 180px; height: 96px; }
     #introSlide.zooming .tv-screen-frame { transform: scale(16); }
 }
+
+
+/* THE VHS BRIEFING IS THE VERY FIRST SCREEN */
+.facility {
+    display: none !important;
+}
+#introSlide {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
