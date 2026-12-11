@@ -1008,3 +1008,72 @@ body {
     .comparison-symbol { transform: rotate(90deg); }
     .assembly-card { min-height: 0; }
 }
+
+/* GLOBAL FACILITY BUTTON SKIN: NO DEFAULT WHITE BROWSER BUTTONS */
+button {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 14px 22px !important;
+    margin: 8px 6px;
+    background: linear-gradient(180deg, #354650 0%, #18232b 100%) !important;
+    color: #e3ebef !important;
+    border: 1px solid #718692 !important;
+    border-radius: 2px !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.8px !important;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px #000;
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        inset 0 -2px 0 rgba(0,0,0,.22),
+        0 5px 14px rgba(0,0,0,.38) !important;
+    transition: background .22s ease, border-color .22s ease,
+        color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+button:hover:not(:disabled) {
+    background: linear-gradient(180deg, #526b78 0%, #293d49 100%) !important;
+    color: #fff !important;
+    border-color: #d3ad50 !important;
+    box-shadow: 0 0 16px rgba(211,173,80,.24),
+        inset 0 1px 0 rgba(255,255,255,.16) !important;
+    transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: inset 0 3px 8px rgba(0,0,0,.5) !important;
+}
+
+button:focus-visible {
+    outline: 2px solid #d3ad50;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button[hidden] {
+    display: none !important;
+}
+
+/* Secondary navigation buttons stay subdued, but still match the facility */
+button.secondary-button {
+    background: linear-gradient(180deg, #27343c 0%, #111a20 100%) !important;
+    color: #b7c4cb !important;
+    border-color: #536570 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+
