@@ -129,8 +129,9 @@ function moveVhsDrag(event) {
 
 async function finishVhsDrag() {
     if (!vhsDragging || vhsInserted) return;
-    vhsDragging = false;
-    vhsTape.classList.remove("dragging");
+
+    // IMPORTANT: measure while the tape still has position: fixed from
+    // its .dragging class. Removing that class first makes its rect jump.
     const tapeRect = vhsTape.getBoundingClientRect();
     const slotRect = tvVhsSlot.getBoundingClientRect();
     const tapeCenterX = tapeRect.left + tapeRect.width / 2;
@@ -138,8 +139,6 @@ async function finishVhsDrag() {
     const tvShell = document.querySelector(".tv-shell");
     const tvRect = tvShell ? tvShell.getBoundingClientRect() : slotRect;
 
-    // Accept a drop anywhere over the television's lower half, or directly
-    // over the VHS slot. This feels like inserting a cassette, not pixel hunting.
     const overTelevision = tapeCenterX >= tvRect.left - 35 &&
         tapeCenterX <= tvRect.right + 35 &&
         tapeCenterY >= tvRect.top + tvRect.height * 0.35 &&
@@ -149,6 +148,8 @@ async function finishVhsDrag() {
         tapeCenterY >= slotRect.top - 95 &&
         tapeCenterY <= slotRect.bottom + 95;
     const insideSlot = overTelevision || overSlot;
+
+    vhsDragging = false;
 
     if (!insideSlot) {
         vhsTape.classList.remove("dragging");
@@ -164,14 +165,16 @@ async function finishVhsDrag() {
     }
 
     vhsInserted = true;
-    if (vhsPlaceholder) {
-        vhsPlaceholder.remove();
-        vhsPlaceholder = null;
-    }
     const slotCenterX = slotRect.left + slotRect.width / 2;
     const slotCenterY = slotRect.top + slotRect.height / 2;
     vhsTape.style.left = (slotCenterX - tapeRect.width / 2) + "px";
     vhsTape.style.top = (slotCenterY - tapeRect.height / 2) + "px";
+    vhsTape.style.position = "fixed";
+    vhsTape.classList.remove("dragging");
+    if (vhsPlaceholder) {
+        vhsPlaceholder.remove();
+        vhsPlaceholder = null;
+    }
     vhsTape.classList.add("inserted");
     tvVhsSlot.classList.add("loaded");
     vhsStatus.textContent = "TAPE ACCEPTED / INITIALIZING CRT...";
