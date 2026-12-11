@@ -21,6 +21,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 let activated = false;
 let transferring = false;
+let firstQuizAdvancing = false;
 
 // OPEN THE FACILITY
 doorButton.addEventListener("click", async () => {
@@ -39,10 +40,137 @@ doorButton.addEventListener("click", async () => {
     introSlide.classList.add("visible");
 });
 
-// INTRODUCTION → NUCLEUS
-nucleusButton.addEventListener("click", () => {
-    introSlide.classList.remove("visible");
+// VHS TAPE INSERTION → CRT STARTUP → FIRST RESEARCH FILE
+const vhsTape = document.getElementById("vhsTape");
+const tvVhsSlot = document.getElementById("tvVhsSlot");
+const tvScreen = document.getElementById("tvScreen");
+const vhsStatus = document.getElementById("vhsStatus");
+let vhsDragging = false;
+let vhsInserted = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+
+function playCrtStartup() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+        const audio = new AudioContextClass();
+        audio.resume();
+        const now = audio.currentTime;
+        const hum = audio.createOscillator();
+        const humGain = audio.createGain();
+        hum.type = "sawtooth";
+        hum.frequency.setValueAtTime(58, now);
+        hum.frequency.exponentialRampToValueAtTime(118, now + 0.55);
+        humGain.gain.setValueAtTime(0.0001, now);
+        humGain.gain.exponentialRampToValueAtTime(0.12, now + 0.12);
+        humGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+        hum.connect(humGain);
+        humGain.connect(audio.destination);
+        hum.start(now);
+        hum.stop(now + 1.4);
+
+        const buffer = audio.createBuffer(1, audio.sampleRate * 0.8, audio.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+        const noise = audio.createBufferSource();
+        const filter = audio.createBiquadFilter();
+        const hissGain = audio.createGain();
+        noise.buffer = buffer;
+        filter.type = "bandpass";
+        filter.frequency.value = 1500;
+        filter.Q.value = 0.7;
+        hissGain.gain.setValueAtTime(0.0001, now);
+        hissGain.gain.exponentialRampToValueAtTime(0.09, now + 0.08);
+        hissGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+        noise.connect(filter);
+        filter.connect(hissGain);
+        hissGain.connect(audio.destination);
+        noise.start(now + 0.05);
+        noise.stop(now + 0.8);
+        setTimeout(() => audio.close(), 1900);
+    } catch (error) {
+        console.warn("CRT startup audio was unavailable.", error);
+    }
+}
+
+function beginVhsDrag(event) {
+    if (vhsInserted || event.button !== 0) return;
+    event.preventDefault();
+    const rect = vhsTape.getBoundingClientRect();
+    dragOffsetX = event.clientX - rect.left;
+    dragOffsetY = event.clientY - rect.top;
+    vhsDragging = true;
+    vhsTape.classList.add("dragging");
+    vhsTape.style.left = rect.left + "px";
+    vhsTape.style.top = rect.top + "px";
+    vhsTape.style.width = rect.width + "px";
+    vhsTape.setPointerCapture(event.pointerId);
+}
+
+function moveVhsDrag(event) {
+    if (!vhsDragging) return;
+    vhsTape.style.left = (event.clientX - dragOffsetX) + "px";
+    vhsTape.style.top = (event.clientY - dragOffsetY) + "px";
+}
+
+async function finishVhsDrag() {
+    if (!vhsDragging || vhsInserted) return;
+    vhsDragging = false;
+    vhsTape.classList.remove("dragging");
+    const tapeRect = vhsTape.getBoundingClientRect();
+    const slotRect = tvVhsSlot.getBoundingClientRect();
+    const tapeCenterX = tapeRect.left + tapeRect.width / 2;
+    const tapeCenterY = tapeRect.top + tapeRect.height / 2;
+    const insideSlot = tapeCenterX > slotRect.left - 80 &&
+        tapeCenterX < slotRect.right + 80 &&
+        tapeCenterY > slotRect.top - 65 &&
+        tapeCenterY < slotRect.bottom + 65;
+
+    if (!insideSlot) {
+        vhsTape.style.position = "";
+        vhsTape.style.left = "";
+        vhsTape.style.top = "";
+        vhsTape.style.width = "";
+        vhsStatus.textContent = "TAPE NOT ALIGNED. TRY INSERTING IT INTO THE SLOT.";
+        return;
+    }
+
+    vhsInserted = true;
+    const slotCenterX = slotRect.left + slotRect.width / 2;
+    const slotCenterY = slotRect.top + slotRect.height / 2;
+    vhsTape.style.left = (slotCenterX - tapeRect.width / 2) + "px";
+    vhsTape.style.top = (slotCenterY - tapeRect.height / 2) + "px";
+    vhsTape.classList.add("inserted");
+    tvVhsSlot.classList.add("loaded");
+    vhsStatus.textContent = "TAPE ACCEPTED / INITIALIZING CRT...";
+    playCrtStartup();
+    await wait(750);
+    tvScreen.classList.add("powered");
+    vhsStatus.textContent = "PLAYBACK STARTED / RESEARCH DEPARTMENT TRANSMISSION";
+    await wait(850);
+    introSlide.classList.add("zooming");
+    await wait(1450);
+    introSlide.classList.remove("visible", "zooming");
     nucleusSlide.classList.add("visible");
+}
+
+vhsTape.addEventListener("pointerdown", beginVhsDrag);
+vhsTape.addEventListener("pointermove", moveVhsDrag);
+vhsTape.addEventListener("pointerup", finishVhsDrag);
+vhsTape.addEventListener("pointercancel", finishVhsDrag);
+vhsTape.addEventListener("keydown", event => {
+    if ((event.key === "Enter" || event.key === " ") && !vhsInserted) {
+        event.preventDefault();
+        const slot = tvVhsSlot.getBoundingClientRect();
+        const tape = vhsTape.getBoundingClientRect();
+        vhsTape.style.position = "fixed";
+        vhsTape.style.left = (slot.left + slot.width / 2 - tape.width / 2) + "px";
+        vhsTape.style.top = (slot.top + slot.height / 2 - tape.height / 2) + "px";
+        vhsTape.style.width = tape.width + "px";
+        vhsDragging = true;
+        finishVhsDrag();
+    }
 });
 
 // BUILD THE BINARY BACKDROP
@@ -114,6 +242,9 @@ quizButton.addEventListener("click", () => {
     quizAnswer.value = "";
     quizFeedback.textContent = "AWAITING RESPONSE...";
     quizFeedback.className = "";
+    firstQuizAdvancing = false;
+    checkAnswerButton.disabled = false;
+    quizAnswer.disabled = false;
 });
 
 function checkQuizAnswer() {
@@ -129,11 +260,23 @@ function checkQuizAnswer() {
     if (acceptedAnswers.includes(answer)) {
         quizFeedback.textContent = "✓ CORRECT. ACCESS GRANTED.";
         quizFeedback.className = "correct";
-        continueNucleolusButton.hidden = false;
+        if (!firstQuizAdvancing) {
+            firstQuizAdvancing = true;
+            checkAnswerButton.disabled = true;
+            quizAnswer.disabled = true;
+            setTimeout(async () => {
+                quizFeedback.textContent = "RESEARCH FILE 004 UNLOCKED...";
+                await wait(1100);
+                quizSlide.classList.remove("visible");
+                nucleolusSlide.classList.add("visible");
+                quizAnswer.disabled = false;
+                checkAnswerButton.disabled = false;
+                firstQuizAdvancing = false;
+            }, 900);
+        }
     } else {
         quizFeedback.textContent = "✕ INCORRECT. TRY AGAIN.";
         quizFeedback.className = "incorrect";
-        continueNucleolusButton.hidden = true;
     }
 }
 
@@ -149,7 +292,6 @@ quizBackButton.addEventListener("click", () => {
 
 
 // CONTINUE FROM THE FIRST KNOWLEDGE CHECK
-const continueNucleolusButton = document.getElementById("continueNucleolusButton");
 const nucleolusSlide = document.getElementById("nucleolusSlide");
 const nucleolusCompareSlide = document.getElementById("nucleolusCompareSlide");
 const nucleolusQuizSlide = document.getElementById("nucleolusQuizSlide");
@@ -165,11 +307,6 @@ const assemblyLineBackButton = document.getElementById("assemblyLineBackButton")
 const shippingTransition = document.getElementById("shippingTransition");
 const shippingStatus = document.getElementById("shippingStatus");
 let shippingInProgress = false;
-
-continueNucleolusButton.addEventListener("click", () => {
-    quizSlide.classList.remove("visible");
-    nucleolusSlide.classList.add("visible");
-});
 
 nucleolusQuizBackButton.addEventListener("click", () => {
     nucleolusSlide.classList.remove("visible");
