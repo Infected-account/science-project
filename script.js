@@ -49,6 +49,7 @@ let vhsDragging = false;
 let vhsInserted = false;
 let dragOffsetX = 0;
 let dragOffsetY = 0;
+let vhsPlaceholder = null;
 
 function playCrtStartup() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -95,17 +96,28 @@ function playCrtStartup() {
 }
 
 function beginVhsDrag(event) {
-    if (vhsInserted || event.button !== 0) return;
+    if (vhsInserted || vhsDragging || (event.pointerType === "mouse" && event.button !== 0)) return;
     event.preventDefault();
+
     const rect = vhsTape.getBoundingClientRect();
     dragOffsetX = event.clientX - rect.left;
     dragOffsetY = event.clientY - rect.top;
+
+    // Move the dragged tape to the page root so fixed coordinates stay
+    // aligned with the television, even though the intro slide is animated.
+    vhsPlaceholder = document.createElement("div");
+    vhsPlaceholder.style.width = rect.width + "px";
+    vhsPlaceholder.style.height = rect.height + "px";
+    vhsTape.parentNode.insertBefore(vhsPlaceholder, vhsTape);
+    document.body.appendChild(vhsTape);
+
     vhsDragging = true;
     vhsTape.classList.add("dragging");
     vhsTape.style.left = rect.left + "px";
     vhsTape.style.top = rect.top + "px";
     vhsTape.style.width = rect.width + "px";
-    vhsTape.setPointerCapture(event.pointerId);
+
+    if (vhsTape.setPointerCapture) vhsTape.setPointerCapture(event.pointerId);
 }
 
 function moveVhsDrag(event) {
@@ -128,15 +140,23 @@ async function finishVhsDrag() {
         tapeCenterY < slotRect.bottom + 65;
 
     if (!insideSlot) {
-        vhsTape.style.position = "";
+        vhsTape.classList.remove("dragging");
         vhsTape.style.left = "";
         vhsTape.style.top = "";
         vhsTape.style.width = "";
+        if (vhsPlaceholder) {
+            vhsPlaceholder.replaceWith(vhsTape);
+            vhsPlaceholder = null;
+        }
         vhsStatus.textContent = "TAPE NOT ALIGNED. TRY INSERTING IT INTO THE SLOT.";
         return;
     }
 
     vhsInserted = true;
+    if (vhsPlaceholder) {
+        vhsPlaceholder.remove();
+        vhsPlaceholder = null;
+    }
     const slotCenterX = slotRect.left + slotRect.width / 2;
     const slotCenterY = slotRect.top + slotRect.height / 2;
     vhsTape.style.left = (slotCenterX - tapeRect.width / 2) + "px";
