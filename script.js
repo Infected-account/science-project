@@ -159,8 +159,12 @@ const nucleolusCompareBackButton = document.getElementById("nucleolusCompareBack
 const nucleolusQuestionButton = document.getElementById("nucleolusQuestionButton");
 const nucleolusQuizReturnButton = document.getElementById("nucleolusQuizReturnButton");
 
-const assemblyTransition = document.getElementById("assemblyTransition");
-const assemblyStatus = document.getElementById("assemblyStatus");
+const assemblyLineSlide = document.getElementById("assemblyLineSlide");
+const startShippingButton = document.getElementById("startShippingButton");
+const assemblyLineBackButton = document.getElementById("assemblyLineBackButton");
+const shippingTransition = document.getElementById("shippingTransition");
+const shippingStatus = document.getElementById("shippingStatus");
+let shippingInProgress = false;
 
 continueNucleolusButton.addEventListener("click", () => {
     quizSlide.classList.remove("visible");
@@ -198,13 +202,38 @@ nucleolusCompareButton.addEventListener("click", async () => {
 fileContinueButton.addEventListener("click", async () => {
     physicalFileOverlay.classList.remove("active", "opening", "revealed");
     nucleolusSlide.classList.remove("visible");
-    nucleolusCompareSlide.classList.add("visible");
+    assemblyLineSlide.classList.add("visible");
     fileOpeningStatus.textContent = "RETRIEVING PHYSICAL ARCHIVE...";
+});
+
+assemblyLineBackButton.addEventListener("click", () => {
+    assemblyLineSlide.classList.remove("visible");
+    nucleolusSlide.classList.add("visible");
+});
+
+startShippingButton.addEventListener("click", async () => {
+    if (shippingInProgress) return;
+    shippingInProgress = true;
+    assemblyLineSlide.classList.remove("visible");
+    shippingTransition.classList.remove("active");
+    void shippingTransition.offsetWidth;
+    shippingStatus.textContent = "PACKAGING COMPLETED COMPONENTS...";
+    shippingTransition.classList.add("active");
+    await wait(1300);
+    shippingStatus.textContent = "LOADING SECURE TRANSPORT...";
+    await wait(1800);
+    shippingStatus.textContent = "SHIPMENT IN TRANSIT...";
+    await wait(1900);
+    shippingStatus.textContent = "DELIVERY CONFIRMED / PRODUCTION FLOOR READY";
+    await wait(850);
+    shippingTransition.classList.remove("active");
+    nucleolusCompareSlide.classList.add("visible");
+    shippingInProgress = false;
 });
 
 nucleolusCompareBackButton.addEventListener("click", () => {
     nucleolusCompareSlide.classList.remove("visible");
-    nucleolusSlide.classList.add("visible");
+    assemblyLineSlide.classList.add("visible");
 });
 
 nucleolusQuestionButton.addEventListener("click", () => {
