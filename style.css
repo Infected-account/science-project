@@ -1432,3 +1432,56 @@ button.secondary-button {
     .paper-line, .paper-classification, .paper-signature { font-size: 6px; }
     .revealed-code { font-size: 19px; letter-spacing: 4px; }
 }
+
+
+/* ORGANELLE RESEARCH FILES 007–010 */
+.organelles-layout {
+    display: grid;
+    grid-template-columns: minmax(250px,.85fr) minmax(320px,1.15fr);
+    gap: 28px;
+    align-items: center;
+    text-align: left;
+}
+.organelle-visual {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #53616b;
+    background: rgba(255,255,255,.035);
+    overflow: hidden;
+}
+.organelle-information {
+    padding: 12px 24px;
+    border: 1px solid #53616b;
+    background: rgba(7,12,17,.42);
+}
+.cell-cutaway { width: 235px; height: 235px; display:grid; place-items:center; border-radius:50%; background:rgba(82,133,165,.08); }
+.cell-wall-ring { width:220px; height:220px; border:9px solid #a18b58; border-radius:50%; display:grid; place-items:center; box-shadow:0 0 22px #a18b5833; }
+.cell-membrane-ring { width:194px; height:194px; border:4px solid #75b9c4; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle,#29485a,#132633); }
+.cell-interior { width:130px; height:130px; border:1px dashed #91b6c3; border-radius:50%; display:grid; place-items:center; color:#d3ad50; font:10px monospace; letter-spacing:2px; }
+.er-diagram { width:270px; height:250px; position:relative; display:grid; place-items:center; }
+.er-nucleus { width:100px; height:100px; border:5px double #7da2bd; border-radius:50%; background:#1b3046; box-shadow:0 0 20px #5d9cb955; }
+.er-fold { position:absolute; width:180px; height:75px; border:9px solid #65a6a6; border-left-color:transparent; border-right-color:transparent; border-radius:50%; transform:rotate(-24deg); }
+.er-fold.rough { top:32px; left:8px; border-color:#d3ad50; border-left-color:transparent; border-right-color:transparent; }
+.er-fold.smooth { bottom:23px; right:0; transform:rotate(24deg); }
+.ribosome-dots i { position:absolute; width:8px; height:8px; border-radius:50%; background:#f0d17a; box-shadow:0 0 8px #f0d17a; }
+.ribosome-dots i:nth-child(1){top:45px;left:78px}.ribosome-dots i:nth-child(2){top:60px;left:110px}.ribosome-dots i:nth-child(3){top:80px;left:145px}.ribosome-dots i:nth-child(4){top:100px;left:175px}.ribosome-dots i:nth-child(5){top:120px;left:75px}.ribosome-dots i:nth-child(6){top:145px;left:100px}.ribosome-dots i:nth-child(7){top:165px;left:165px}.ribosome-dots i:nth-child(8){top:190px;left:130px}
+.golgi-diagram { width:260px; height:230px; position:relative; display:grid; place-items:center; }
+.golgi-stack { width:155px; display:flex; flex-direction:column; gap:8px; transform:rotate(-9deg); }
+.golgi-stack i { height:19px; border:2px solid #d3ad50; border-radius:50%; background:linear-gradient(90deg,#755c36,#d3ad50,#755c36); box-shadow:0 0 12px #d3ad5033; }
+.golgi-vesicle { position:absolute; width:23px; height:23px; border:3px solid #79b9c5; border-radius:50%; background:#254a5b; box-shadow:0 0 12px #79b9c566; }
+.golgi-vesicle.v1{top:28px;right:48px}.golgi-vesicle.v2{bottom:36px;right:28px}.golgi-vesicle.v3{top:105px;left:22px;width:15px;height:15px}
+.energy-diagram { width:270px; height:230px; position:relative; display:grid; place-items:center; }
+.mitochondrion { width:180px; height:90px; border:5px solid #d28b55; border-radius:55% 45% 52% 48%; background:linear-gradient(135deg,#633e37,#2e2730); transform:rotate(-20deg); box-shadow:0 0 20px #d28b5544; display:grid; place-items:center; }
+.mito-folds { width:135px; height:55px; border-top:5px solid #e6b36c; border-bottom:5px solid #e6b36c; border-radius:50%; position:relative; }
+.mito-folds:before,.mito-folds:after { content:""; position:absolute; top:0; bottom:0; width:35px; border-left:4px solid #e6b36c; border-right:4px solid #e6b36c; border-radius:50%; }
+.mito-folds:before{left:25px}.mito-folds:after{right:25px}
+.lysosome { position:absolute; right:18px; bottom:18px; width:76px; height:76px; border:4px solid #8ebc83; border-radius:50%; background:#314c3c; box-shadow:0 0 20px #8ebc8344; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:8px; }
+.lysosome i { width:9px; height:9px; border-radius:50%; background:#d1d98c; }
+@media (max-width:760px) {
+    .organelles-layout { grid-template-columns:1fr; }
+    .organelle-visual { min-height:280px; }
+    .organelle-information { padding:10px 18px; }
+}
