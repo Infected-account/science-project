@@ -277,3 +277,27 @@ nucleolusQuizReturnButton.addEventListener("click", () => {
     nucleolusQuizSlide.classList.remove("visible");
     nucleolusCompareSlide.classList.add("visible");
 });
+
+
+// ORGANELLE RESEARCH TOUR / FILES 007–010
+const slideFlow = [
+    ["nucleolusQuizSlide", "boundarySlide"],
+    ["boundarySlide", "proteinSlide"],
+    ["proteinSlide", "shippingOrganelleSlide"],
+    ["shippingOrganelleSlide", "energySlide"]
+];
+function moveResearch(from, to) {
+    document.getElementById(from).classList.remove("visible");
+    document.getElementById(to).classList.add("visible");
+}
+document.getElementById("boundaryNextButton").addEventListener("click", () => moveResearch("nucleolusQuizSlide", "boundarySlide"));
+document.getElementById("boundaryNextButton2").addEventListener("click", () => moveResearch("boundarySlide", "proteinSlide"));
+document.getElementById("proteinNextButton").addEventListener("click", () => moveResearch("proteinSlide", "shippingOrganelleSlide"));
+document.getElementById("energyNextButton").addEventListener("click", () => moveResearch("shippingOrganelleSlide", "energySlide"));
+document.getElementById("boundaryBackButton").addEventListener("click", () => moveResearch("boundarySlide", "nucleolusQuizSlide"));
+document.getElementById("proteinBackButton").addEventListener("click", () => moveResearch("proteinSlide", "boundarySlide"));
+document.getElementById("shippingOrganelleBackButton").addEventListener("click", () => moveResearch("shippingOrganelleSlide", "proteinSlide"));
+document.getElementById("energyBackButton").addEventListener("click", () => moveResearch("energySlide", "shippingOrganelleSlide"));
+document.getElementById("finishResearchButton").addEventListener("click", () => {
+    moveResearch("energySlide", "introSlide");
+});
